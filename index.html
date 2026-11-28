@@ -446,7 +446,7 @@
         <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:18px;color:#123A66;margin-bottom:4px">Scan or copy the link</div>
         <p style="font-size:14px;color:#7A7A72;margin:0 0 12px">Perfect for property signs, posts, or texting this home to a friend.</p>
         <div style="display:flex;gap:10px;align-items:center;background:#FBF6EE;border:1px solid #E7DECF;border-radius:10px;padding:10px 14px;max-width:420px">
-          <span style="font-size:14px;color:#5C5C56;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">cciproperties.com/{{ sel.slug }}</span>
+          <span style="font-size:14px;color:#5C5C56;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">ccirents.com/{{ sel.slug }}</span>
           <span style="font-size:13px;font-weight:700;color:#C99A2E">Copy</span>
         </div>
       </div>
@@ -721,7 +721,7 @@
       <input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66;margin-bottom:18px" placeholder="e.g. Maya Torres" value="{{ rfName }}" onChange="{{ onRfName }}">
       <div style="font-size:12.5px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#9A9A92;margin-bottom:7px">Your referral link</div>
       <div style="display:flex;gap:10px;align-items:center;background:#FBF6EE;border:1.5px solid #E7DECF;border-radius:12px;padding:13px 16px">
-        <span style="font-size:15px;color:#123A66;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">cciproperties.com/r/{{ refSlug }}</span>
+        <span style="font-size:15px;color:#123A66;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">ccirents.com/r/{{ refSlug }}</span>
         <span style="font-size:14px;font-weight:800;color:#C99A2E;cursor:pointer">Copy</span>
       </div>
     </div>
@@ -800,10 +800,10 @@
   <div style="display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start">
     <div id="cci-portfolio-map" class="m-bigmap" style="width:100%;height:560px;border-radius:20px;border:1px solid #E7DECF;overflow:hidden;background:#E8EEF0"></div>
     <div style="display:flex;flex-direction:column;gap:12px">
-      <sc-for list="{{ filtered }}" as="p" hint-placeholder-count="4">
+      <sc-for list="{{ mapList }}" as="p" hint-placeholder-count="4">
         <div style="background:#fff;border:1px solid #E7DECF;border-radius:14px;padding:14px 16px;cursor:pointer;transition:box-shadow .15s ease" style-hover="box-shadow:0 8px 22px rgba(27,58,83,0.1)" onClick="{{ p.onOpen }}">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-            <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px;color:#123A66">{{ p.name }}</div>
+            <div style="display:flex;align-items:center;gap:10px;min-width:0"><span style="width:26px;height:26px;border-radius:50%;background:#E8B21E;color:#0A2240;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none">{{ p.num }}</span><div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px;color:#123A66">{{ p.name }}</div></div>
             <div style="background:{{ p.availBg }};color:{{ p.availColor }};font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap;flex:none">{{ p.availLabel }}</div>
           </div>
           <div style="font-size:13px;color:#7A7A72;margin-top:4px">{{ p.typeUnitText }} · {{ p.campusLabel }}</div>
@@ -812,7 +812,7 @@
       <sc-for list="{{ comingSoon }}" as="p" hint-placeholder-count="1">
         <div style="background:#EAF0F4;border:1px dashed #B9C7D2;border-radius:14px;padding:14px 16px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-            <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px;color:#123A66">{{ p.name }}</div>
+            <div style="display:flex;align-items:center;gap:10px;min-width:0"><span style="width:26px;height:26px;border-radius:50%;background:#8A8A82;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none">{{ p.num }}</span><div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px;color:#123A66">{{ p.name }}</div></div>
             <div style="background:#123A66;color:#E8B21E;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap;flex:none">Coming 2027</div>
           </div>
           <div style="font-size:13px;color:#7A7A72;margin-top:4px">{{ p.campusLabel }}</div>
@@ -1111,18 +1111,21 @@ class Component extends DCLogic {
 
     const fmt = (n) => '$' + n.toLocaleString('en-US');
     const bounds = [];
-    this.properties.forEach(p => {
+    this.properties.forEach((p, idx) => {
       const raw = this.coords[p.id]; if (!raw) return;
       const pts = Array.isArray(raw[0]) ? raw : [raw];
       const soon = p.status === 'comingsoon';
-      pts.forEach(pt => {
+      // One pin per property, numbered to match the list beside the map.
+      // A property with several buildings (38th & Baldwin) gets one pin at their centre.
+      const centre = [pts.reduce((a,q)=>a+q[0],0)/pts.length, pts.reduce((a,q)=>a+q[1],0)/pts.length];
+      [centre].forEach(pt => {
       const c = [pt[0], pt[1]];
       bounds.push(c);
-      const multi = pts.length > 1;
-      const unitCount = multi ? Math.round((p.units || []).length / pts.length) : (p.units || []).length;
-      const pinName = pt[2] || p.name;
+      const multi = false;
+      const unitCount = (p.units || []).length;
+      const pinName = p.name;
       const fill = soon ? '#8A8A82' : '#E8B21E';
-      const pinTxt = soon ? '★' : String(unitCount);
+      const pinTxt = String(idx + 1);
       const icon = L.divIcon({
         className: 'cci-pin',
         html: '<div style="width:30px;height:30px;border-radius:50% 50% 50% 0;background:'+fill+';transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center"><div style="transform:rotate(45deg);font-family:Bricolage Grotesque,sans-serif;font-weight:800;font-size:12px;color:#0A2240">'+pinTxt+'</div></div>',
@@ -1135,7 +1138,8 @@ class Component extends DCLogic {
       m.bindPopup(
         '<div style="font-family:DM Sans,sans-serif;min-width:170px;padding:2px">'
         + '<div style="font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#A98B3E">'+p.campusLabel+'</div>'
-        + '<div style="font-family:Bricolage Grotesque,sans-serif;font-weight:700;font-size:16px;color:#123A66;margin-top:2px">'+pinName+'</div>'
+        + '<div style="font-family:Bricolage Grotesque,sans-serif;font-weight:700;font-size:16px;color:#123A66;margin-top:2px">'+(idx + 1)+'. '+pinName+'</div>'
+        + (pts.length > 1 ? '<div style="font-size:11.5px;color:#8A8A82;margin-top:2px">'+pts.map(q => String(q[2] || '').split(' ')[0]).join(', ')+' Baldwin Avenue</div>' : '')
         + priceLine + btn + '</div>'
       );
       });
@@ -1239,6 +1243,7 @@ class Component extends DCLogic {
       return {
         ...p,
         slotId: 'cci-card-' + p.id,
+        num: this.properties.indexOf(p) + 1,
         unitCount,
         unitCountText: unitWord(unitCount),
         typeUnitText: p.status === 'comingsoon' ? p.type : p.type + ' · ' + unitWord(unitCount),
@@ -1302,7 +1307,7 @@ class Component extends DCLogic {
       onToggleShare:()=>this.setState(s=>({ shareOpen:!s.shareOpen })),
       shareOpen: st.shareOpen,
       featured: live.slice(0,3),
-      filtered, comingSoon,
+      filtered, comingSoon, mapList: live,
       hasResults: filtered.length > 0,
       noResults: filtered.length === 0,
       filteredCount: String(filtered.length),
