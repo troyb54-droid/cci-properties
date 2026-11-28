@@ -39,12 +39,14 @@
     h1.m-hero{font-size:40px !important;line-height:1.04 !important}
     h2{font-size:28px !important;line-height:1.1 !important;letter-spacing:-0.6px !important}
     /* nav: logo + Apply on top, page links in a swipeable row underneath */
-    .m-navbar{height:auto !important;flex-wrap:wrap !important;padding:10px 14px 0 !important;row-gap:6px !important}
+    .m-navbar{height:auto !important;flex-wrap:wrap !important;padding:10px 12px 0 !important;gap:6px 8px !important}
     .m-navright{display:contents !important}
     .m-navlinks{order:3;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;margin:0 -6px}
     .m-navlinks::-webkit-scrollbar{display:none}
     .m-navlinks button{flex:none;font-size:14px !important;padding:10px 10px !important}
-    .m-apply{margin-left:auto !important;padding:10px 16px !important}
+    .m-apply{margin-left:auto !important;padding:9px 13px !important}
+    .m-logo{gap:8px !important}
+    .m-herowrap{padding-top:28px !important}
     .m-logo img{width:38px !important;height:38px !important}
     .m-logo-line{font-size:12px !important;gap:5px !important}
     .m-logo-sub{font-size:10.5px !important;letter-spacing:3.5px !important;margin-top:5px !important}
@@ -119,7 +121,7 @@
 <div>
 
   <!-- HERO -->
-  <div style="max-width:1200px;margin:0 auto;padding:54px 32px 30px">
+  <div class="m-herowrap" style="max-width:1200px;margin:0 auto;padding:54px 32px 30px">
     <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center">
       <div>
         <div style="display:inline-flex;align-items:center;gap:8px;background:#F1E8D7;border:1px solid #E7DECF;border-radius:999px;padding:7px 15px;font-size:13px;font-weight:600;color:#A6802C;margin-bottom:22px">🏡 Student housing across Lincoln, NE</div>
