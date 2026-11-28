@@ -1,7 +1,15 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>phone check</title>
 <style>body{margin:0;padding:10px;background:#ccc}iframe{border:1px solid #333;background:#fff}</style></head>
-<body><iframe id="f" width="375" height="840"></iframe>
-<script>var q=new URLSearchParams(location.search);var f=document.getElementById('f');f.width=q.get('w')||375;f.height=q.get('h')||840;
-f.onload=function(){var go=function(){try{var w=f.contentWindow;if(q.get('click')){var b=[...w.document.querySelectorAll('button,span,div')].find(e=>e.textContent.trim()===q.get('click'));if(b)b.click();}setTimeout(function(){w.scrollTo(0,+(q.get('y')||0));},400);}catch(e){}};setTimeout(go,1500);};
-f.src='/';</script>
-</body></html>
+<body><iframe id="f" width="375" height="840" tabindex="-1"></iframe>
+<script>var q=new URLSearchParams(location.search);var f=document.getElementById('f');f.width=q.get('w')||375;f.height=q.get('h')||840;f.src='/';
+function W(){return f.contentWindow}
+function clickText(t){var b=[...W().document.querySelectorAll('button,span,div')].filter(e=>e.textContent.trim()===t);if(b.length)b[b.length>1&&q.get('last')?b.length-1:0].click();}
+var pages=['Home','Properties','Neighborhood','Refer','FAQ','Contact','Apply Now'];
+window.addEventListener('keydown',function(e){var w=W();
+ if(e.key==='j')w.scrollBy(0,760);else if(e.key==='k')w.scrollBy(0,-760);else if(e.key==='t')w.scrollTo(0,0);
+ else if(e.key>='1'&&e.key<='7'){clickText(pages[+e.key-1]);setTimeout(function(){w.scrollTo(0,0)},300);}
+ else if(e.key==='o'){var c=w.document.querySelector('[style*="cursor: pointer"][style*="border-radius: 20px"]');if(c)c.click();setTimeout(function(){w.scrollTo(0,0)},300);}
+ else if(e.key==='m'){clickText('Map');}
+ else if(e.key==='w'){document.title='sw='+w.document.documentElement.scrollWidth+' cw='+w.document.documentElement.clientWidth;}
+});
+</script></body></html>
