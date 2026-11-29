@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
 <title>CCI Student Housing | 4-Bedroom Homes by UNL East Campus &amp; Nebraska Wesleyan</title>
 <meta name="description" content="Century Club &amp; Campus Connect Investments: 4-bedroom student duplexes and homes in Lincoln, NE, minutes from UNL East Campus and Nebraska Wesleyan. Tour, apply, and join the waitlist.">
 <link rel="icon" type="image/png" href="assets/cci-logo.png">
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
+<script src="vendor/qrcode.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -125,6 +127,16 @@
     </div>
   </div>
 </div>
+
+<!-- ===== REFERRAL BANNER (shown after someone opens a ccirents.com/r/<name> link) ===== -->
+<sc-if value="{{ hasReferrer }}" hint-placeholder-val="{{ false }}">
+<div style="background:#123A66;color:#fff">
+  <div class="m-refbar" style="max-width:1200px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:600;text-align:center">
+    <span><span style="color:#E8B21E">★</span> {{ referrerName }} referred you. Enter their name on your application.</span>
+    <button style="background:#E8B21E;color:#0A2240;border:none;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:800;cursor:pointer" onClick="{{ onApply }}">Apply now</button>
+  </div>
+</div>
+</sc-if>
 
 <!-- ================= HOME ================= -->
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
@@ -445,7 +457,7 @@
         <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:18px;color:#123A66;margin-bottom:12px">Scan or copy the link</div>
         <div style="display:flex;gap:10px;align-items:center;background:#FBF6EE;border:1px solid #E7DECF;border-radius:10px;padding:10px 14px;max-width:420px">
           <span style="font-size:14px;color:#5C5C56;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">ccirents.com/{{ sel.slug }}</span>
-          <span style="font-size:13px;font-weight:700;color:#C99A2E">Copy</span>
+          <span style="font-size:13px;font-weight:700;color:#C99A2E;cursor:pointer" onClick="{{ onCopyShare }}">{{ copyShareLabel }}</span>
         </div>
       </div>
     </div>
@@ -603,28 +615,26 @@
       </div>
       <sc-if value="{{ modeApply }}" hint-placeholder-val="{{ true }}">
       <div style="background:#fff;border:1px solid #E7DECF;border-radius:22px;padding:30px;box-shadow:0 10px 34px rgba(27,58,83,0.06)">
-        <label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Which property?</label>
-        <select style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66;font-weight:600;cursor:pointer;margin-bottom:18px" value="{{ af.property }}" onChange="{{ onAfProperty }}">
-          <option value="">Select a property…</option>
-          <sc-for list="{{ applyOptions }}" as="o" hint-placeholder-count="4">
-            <option value="{{ o.name }}">{{ o.name }} — from {{ o.rentText }}/mo</option>
-          </sc-for>
-        </select>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
-          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Full name</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Jordan Reyes" value="{{ af.name }}" onChange="{{ onAfName }}"></div>
-          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">School / program</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="UNL — Junior" value="{{ af.school }}" onChange="{{ onAfSchool }}"></div>
+        <sc-if value="{{ hasApplyProperty }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:13px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#9A9A92;margin-bottom:6px">Applying for</div>
+          <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;color:#123A66;margin-bottom:18px">{{ af.property }}</div>
+        </sc-if>
+        <sc-if value="{{ hasReferrer }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#FDF3E0;border:1.5px solid #E8B21E;border-radius:14px;padding:16px 18px;margin-bottom:20px">
+            <div style="font-size:14.5px;font-weight:700;color:#123A66;margin-bottom:10px">When the application asks who referred you, enter:</div>
+            <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #E7DECF;border-radius:10px;padding:11px 14px">
+              <span style="font-size:16px;font-weight:800;color:#123A66;flex:1">{{ referrerName }}</span>
+              <span style="font-size:14px;font-weight:800;color:#C99A2E;cursor:pointer" onClick="{{ onCopyReferrer }}">{{ copyReferrerLabel }}</span>
+            </div>
+          </div>
+        </sc-if>
+        <div style="display:grid;gap:12px;margin-bottom:24px">
+          <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#123A66;color:#E8B21E;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">1</span><span style="font-size:15.5px;line-height:1.5;color:#3C3C36">Fill out the application in our Buildium applicant center.</span></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#123A66;color:#E8B21E;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">2</span><span style="font-size:15.5px;line-height:1.5;color:#3C3C36">We review it and send updates by email.</span></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#123A66;color:#E8B21E;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">3</span><span style="font-size:15.5px;line-height:1.5;color:#3C3C36">Once approved, you sign your lease and pay rent in the same account.</span></div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
-          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Email</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="you@huskers.unl.edu" value="{{ af.email }}" onChange="{{ onAfEmail }}"></div>
-          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Phone</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ af.phone }}" onChange="{{ onAfPhone }}"></div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
-          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Desired move-in</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="August 2026" value="{{ af.movein }}" onChange="{{ onAfMovein }}"></div>
-          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">How'd you hear about us?</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Referral, QR code, Instagram…" value="{{ af.source }}" onChange="{{ onAfSource }}"></div>
-        </div>
-        <div style="margin-bottom:18px"><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Anything you'd like us to know?</label><textarea style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66;min-height:96px;resize:vertical" placeholder="Roommates, questions, or “I'd like to schedule a tour first”…" value="{{ af.message }}" onChange="{{ onAfMessage }}"></textarea></div>
-        <button style="width:100%;background:#E8B21E;color:#0A2240;border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:800;cursor:pointer;margin-top:6px" style-hover="background:#C99A2E" onClick="{{ submitApply }}">Send my application →</button>
-        <div style="text-align:center;font-size:12.5px;color:#9A9A92;margin-top:12px">Goes to ccimail2002@gmail.com · we reply within one business day</div>
+        <a href="https://cci2002.managebuilding.com/Resident/rental-application/new" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;width:100%;box-sizing:border-box;background:#E8B21E;color:#0A2240;border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#C99A2E">Start my application →</a>
+        <div style="text-align:center;font-size:12.5px;color:#9A9A92;margin-top:12px">Opens our secure Buildium applicant center</div>
       </div>
       </sc-if>
       <sc-if value="{{ modeTour }}" hint-placeholder-val="{{ false }}">
@@ -706,7 +716,7 @@
   <div style="text-align:center;max-width:640px;margin:0 auto 40px">
     <div style="display:inline-block;background:#E8B21E;color:#0A2240;font-size:13px;font-weight:800;padding:6px 15px;border-radius:999px;margin-bottom:16px">REFER A FRIEND</div>
     <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:46px;line-height:1.04;letter-spacing:-1.2px;color:#123A66;margin:0 0 14px">Get $250 for every group that signs a lease.</h1>
-    <p style="font-size:17px;line-height:1.6;color:#5C5C56;margin:0">Create your own personal referral link, share it with friends, and earn a <strong>$250 lease credit</strong> each time a group you referred signs a lease. Just have your friend list you as their referrer when they apply.</p>
+    <p style="font-size:17px;line-height:1.6;color:#5C5C56;margin:0">Create your own personal referral link, share it with friends, and earn a <strong>$250 lease credit</strong> each time a group you referred signs a lease. Your friend enters your name on their application.</p>
   </div>
 
   <!-- generator -->
@@ -718,7 +728,7 @@
       <div style="font-size:12.5px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#9A9A92;margin-bottom:7px">Your referral link</div>
       <div style="display:flex;gap:10px;align-items:center;background:#FBF6EE;border:1.5px solid #E7DECF;border-radius:12px;padding:13px 16px">
         <span style="font-size:15px;color:#123A66;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">ccirents.com/r/{{ refSlug }}</span>
-        <span style="font-size:14px;font-weight:800;color:#C99A2E;cursor:pointer">Copy</span>
+        <span style="font-size:14px;font-weight:800;color:#C99A2E;cursor:pointer" onClick="{{ onCopyRef }}">{{ copyRefLabel }}</span>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:center;gap:12px;background:#FBF6EE;border-radius:18px;padding:22px">
@@ -738,7 +748,7 @@
     <div style="background:#F4EDE1;border-radius:18px;padding:26px;text-align:center">
       <div style="width:44px;height:44px;border-radius:50%;background:#123A66;color:#E8B21E;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">2</div>
       <h4 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:18px;color:#123A66;margin:0 0 8px">Your friend applies</h4>
-      <p style="font-size:14.5px;line-height:1.55;color:#6E6E66;margin:0">When they apply, they list your name as the person who referred them.</p>
+      <p style="font-size:14.5px;line-height:1.55;color:#6E6E66;margin:0">When they apply, they enter your name as the person who referred them.</p>
     </div>
     <div style="background:#F4EDE1;border-radius:18px;padding:26px;text-align:center">
       <div style="width:44px;height:44px;border-radius:50%;background:#123A66;color:#E8B21E;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">3</div>
@@ -949,6 +959,8 @@ class Component extends DCLogic {
     cf: { name:'', email:'', subject:'', message:'' },
     tf: { property:'', name:'', email:'', phone:'', date:'', time:'', message:'' },
     applyMode: 'apply',
+    referrer: '',
+    copied: '',
     reviews: [],
     submittedMode: 'apply',
   };
@@ -1012,7 +1024,7 @@ class Component extends DCLogic {
     { q:'Can my whole friend group lease together?', a:"Yes — that's exactly how our homes are built. Each unit is a single lease for the whole group (a \u201cjoint\u201d lease), so you and your roommates sign together and split the rent however you like. We don't rent by the bedroom, which keeps your crew in one place." },
     { q:'Do I need a co-signer / guarantor?', a:"Most students lease with a parent or guardian as a guarantor, since students often don't have established rental income yet. Each applicant and guarantor completes their portion electronically in Buildium — no paper, no in-person signing." },
     { q:'How much is the deposit, and when is it due?', a:"The security deposit is typically equal to one month's rent and is collected through Buildium once your application is approved and the lease is signed. You'll see the exact amount on your lease before you commit." },
-    { q:'How does the application work?', a:"Start the short intro form on this site, then we send you to our secure Buildium portal to finish — application, screening, lease, and payments all happen there. You'll get email and text updates at each step." },
+    { q:'How does the application work?', a:"You apply through our secure Buildium applicant center. Application, screening, lease, and payments all happen there. You'll get email and text updates at each step." },
     { q:'How do I pay rent and submit maintenance requests?', a:"Everything runs through Buildium. Pay rent online (one-time or autopay), submit and track maintenance requests, and message us — all from your resident portal on any device." },
     { q:'How will CCI communicate with me?', a:"We handle communication electronically through Buildium — announcements, maintenance updates, documents, and reminders arrive by email and text, so there's always a record and nothing gets lost." },
     { q:'When are units available?', a:"Most leases run on the academic calendar with summer turnovers (June\u2013August move-ins). Units fill early, so join a waitlist for the home you want and we'll reach out the moment one opens." },
@@ -1047,20 +1059,55 @@ class Component extends DCLogic {
   // Reviews load from reviews.json (empty = section hidden). See README.md.
   reviewColors = ['#123A66','#A6802C','#1C5A9E','#5C7794'];
 
-  // A simple, deterministic QR-style SVG placeholder
-  qr() {
-    const n = 11, cell = 100 / n;
+  // Real QR code for a link (qrcode-generator, vendor/qrcode.js)
+  qr(text) {
     let rects = '<rect width="100" height="100" fill="#fff"/>';
-    const seed = [0,2,3,5,7,8,10,12,14,17,19,20,23,26,28,31,33,36,40,43,47,52,58,61,67,73,79,84,90,97,101,108,113];
-    for (let y=0; y<n; y++) for (let x=0; x<n; x++) {
-      const i = y*n + x;
-      const corner = (x<3&&y<3)||(x>n-4&&y<3)||(x<3&&y>n-4);
-      if (corner || seed.includes(i)) rects += '<rect x="'+(x*cell).toFixed(2)+'" y="'+(y*cell).toFixed(2)+'" width="'+cell.toFixed(2)+'" height="'+cell.toFixed(2)+'" fill="#0A2240"/>';
+    try {
+      const q = qrcode(0, 'M'); q.addData(text); q.make();
+      const n = q.getModuleCount(), pad = 2, cell = 100 / (n + pad * 2);
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+        if (q.isDark(y, x)) rects += '<rect x="' + ((x + pad) * cell).toFixed(3) + '" y="' + ((y + pad) * cell).toFixed(3) + '" width="' + (cell + 0.02).toFixed(3) + '" height="' + (cell + 0.02).toFixed(3) + '" fill="#0A2240"/>';
+      }
+    } catch (e) {}
+    return React.createElement('svg', { viewBox:'0 0 100 100', shapeRendering:'crispEdges', style:{ width:'100%', height:'100%', display:'block' }, dangerouslySetInnerHTML:{ __html: rects } });
+  }
+
+  // Referral links: ccirents.com/r/maya-torres
+  slugify(name) { return (name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40); }
+  nameFromSlug(slug) { return slug.split('-').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '); }
+  copyText(text, key) {
+    const done = () => { this.setState({ copied: key }); clearTimeout(this.copyTimer); this.copyTimer = setTimeout(() => this.setState({ copied: '' }), 1800); };
+    try {
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, () => this.copyFallback(text, done)); }
+      else this.copyFallback(text, done);
+    } catch (e) { this.copyFallback(text, done); }
+  }
+  copyFallback(text, done) {
+    try { const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); done(); } catch (e) {}
+  }
+  readRoute() {
+    if (typeof window === 'undefined') return;
+    const path = decodeURIComponent(window.location.pathname || '/').replace(/\/+$/, '');
+    const m = path.match(/^\/r\/([^\/]+)$/i);
+    if (m) {
+      const slug = this.slugify(m[1].replace(/-/g, ' '));
+      if (slug) {
+        const name = this.nameFromSlug(slug);
+        try { localStorage.setItem('cciReferrer', JSON.stringify({ name, slug, at: Date.now() })); } catch (e) {}
+        this.setState({ referrer: name });
+      }
+      try { window.history.replaceState(null, '', '/'); } catch (e) {}
+      return;
     }
-    // finder squares (white centers)
-    const fin = (fx,fy)=> '<rect x="'+(fx*cell).toFixed(2)+'" y="'+(fy*cell).toFixed(2)+'" width="'+(cell).toFixed(2)+'" height="'+(cell).toFixed(2)+'" fill="#fff"/>';
-    rects += fin(1,1)+fin(n-2,1)+fin(1,n-2);
-    return React.createElement('svg', { viewBox:'0 0 100 100', style:{ width:'100%', height:'100%', display:'block' }, dangerouslySetInnerHTML:{ __html: rects } });
+    try {
+      const saved = JSON.parse(localStorage.getItem('cciReferrer') || 'null');
+      if (saved && saved.name && Date.now() - saved.at < 1000 * 60 * 60 * 24 * 90) this.setState({ referrer: saved.name });
+    } catch (e) {}
+    const slug = path.replace(/^\//, '').toLowerCase();
+    if (slug) {
+      const p = this.properties.find(x => x.slug === slug);
+      if (p) this.open(p.id);
+    }
   }
 
   // Approx Lincoln, NE coordinates per property (prototype placeholders)
@@ -1073,6 +1120,7 @@ class Component extends DCLogic {
   };
 
   componentDidMount() {
+    this.readRoute();
     this.ensureMap();
     if (typeof fetch !== 'undefined') {
       fetch('reviews.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : []).then(list => {
@@ -1211,9 +1259,10 @@ class Component extends DCLogic {
       'Email: ' + (t.email || '—'),
       'Phone: ' + (t.phone || '—'),
       'Preferred date: ' + (t.date || '—'),
-      'Tour type / best time: ' + (t.time || '—'), '',
+      'Tour type / best time: ' + (t.time || '—'),
+      'Referred by: ' + (this.state.referrer || '—'), '',
       'Message:', (t.message || '—'),
-    ], 'tour', t);
+    ], 'tour', { ...t, referredby: this.state.referrer || '' });
     this.setState({ applied:true, submittedMode:'tour' });
   };
 
@@ -1329,12 +1378,15 @@ class Component extends DCLogic {
       rfName: st.rfName,
       onRfName: (e) => this.setState({ rfName: e.target.value }),
       hasRfName: st.rfName.trim().length > 0,
-      refSlug: (() => {
-        const base = st.rfName.trim().toLowerCase().replace(/[^a-z]+/g, '') || 'yourname';
-        let h = 0; for (let i=0;i<st.rfName.length;i++) h = (h*31 + st.rfName.charCodeAt(i)) & 0xffff;
-        const code = (h.toString(36) + 'cc').slice(0,4);
-        return base.slice(0,12) + '-' + code;
-      })(),
+      refSlug: this.slugify(st.rfName) || 'your-name',
+      onCopyRef: () => this.copyText('https://ccirents.com/r/' + (this.slugify(st.rfName) || 'your-name'), 'ref'),
+      copyRefLabel: st.copied === 'ref' ? 'Copied' : 'Copy',
+      onCopyShare: () => this.copyText('https://ccirents.com/' + sel.slug, 'share'),
+      copyShareLabel: st.copied === 'share' ? 'Copied' : 'Copy',
+      hasReferrer: !!st.referrer, referrerName: st.referrer,
+      onCopyReferrer: () => this.copyText(st.referrer, 'referrer'),
+      copyReferrerLabel: st.copied === 'referrer' ? 'Copied' : 'Copy',
+      hasApplyProperty: !!(st.af && st.af.property),
       sel,
       onWaitlistSel:()=>this.waitlistFor(sel.name, ''),
       onReview:()=>{ this.setState(s=>({ screen:'contact', shareOpen:false, cf:{...s.cf, subject:'Tenant review', message:'I lived at (property) and wanted to share my experience: '} })); if(typeof window!=='undefined') window.scrollTo(0,0); },
@@ -1344,7 +1396,7 @@ class Component extends DCLogic {
       onSort:(e)=>this.setState({sort:e.target.value}),
       campusChips, availChips, tabs,
       tabOverview: st.tab==='overview', tabTour: st.tab==='tour', tabGallery: st.tab==='gallery', tabLocation: st.tab==='location',
-      qrSvg: this.qr(),
+      qrSvg: this.qr('https://ccirents.com/r/' + (this.slugify(st.rfName) || 'your-name')),
       applyOptions: live,
       af: st.af,
       onAfProperty:this.bindAf('property'), onAfName:this.bindAf('name'), onAfSchool:this.bindAf('school'),
@@ -1375,7 +1427,7 @@ class Component extends DCLogic {
 
 <!-- Netlify form definitions: the visible forms are drawn by the page script and post these names/fields. -->
 <form name="application" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="property"><input name="name"><input name="school"><input name="email"><input name="phone"><input name="movein"><input name="source"><textarea name="message"></textarea></form>
-<form name="tour" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="property"><input name="name"><input name="email"><input name="phone"><input name="date"><input name="time"><textarea name="message"></textarea></form>
+<form name="tour" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="referredby"><input name="subject"><input name="property"><input name="name"><input name="email"><input name="phone"><input name="date"><input name="time"><textarea name="message"></textarea></form>
 <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="name"><input name="email"><textarea name="message"></textarea></form>
 </body>
 </html>
