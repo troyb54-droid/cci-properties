@@ -5,3 +5,10 @@
   for = "/reviews.json"
   [headers.values]
     Cache-Control = "no-cache"
+
+# Referral links (ccirents.com/r/<name>) and property links (ccirents.com/<property>)
+# load the site; the page reads the address. Real files still win.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
