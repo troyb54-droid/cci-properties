@@ -129,7 +129,7 @@
 </div>
 
 <!-- ===== REFERRAL BANNER (shown after someone opens a ccirents.com/r/<name> link) ===== -->
-<sc-if value="{{ hasReferrer }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ showReferrerBar }}" hint-placeholder-val="{{ false }}">
 <div style="background:#123A66;color:#fff">
   <div class="m-refbar" style="max-width:1200px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:600;text-align:center">
     <span><span style="color:#E8B21E">★</span> {{ referrerName }} referred you. Enter their name on your application.</span>
@@ -282,8 +282,8 @@
       <div style="position:relative;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
         <button style="background:#E8B21E;color:#0A2240;border:none;border-radius:999px;padding:15px 30px;font-size:16px;font-weight:800;cursor:pointer;width:100%" style-hover="background:#F2C84D" onClick="{{ onRefer }}">Get your referral link</button>
         <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:14px;padding:12px 14px;width:100%">
-          <div style="width:50px;height:50px;border-radius:8px;background:#fff;padding:4px;flex:none">{{ qrSvg }}</div>
-          <div style="font-size:13px;color:#C2D0DC;line-height:1.4">Scan to share your<br>unique referral code</div>
+          <div style="width:50px;height:50px;border-radius:8px;background:#fff;padding:4px;flex:none">{{ qrHomeSvg }}</div>
+          <div style="font-size:13px;color:#C2D0DC;line-height:1.4">Scan to get your<br>referral link</div>
         </div>
       </div>
     </div>
@@ -452,7 +452,7 @@
   <!-- share popover -->
   <sc-if value="{{ shareOpen }}" hint-placeholder-val="{{ false }}">
     <div style="background:#fff;border:1px solid #E7DECF;border-radius:18px;padding:20px 22px;margin-bottom:20px;display:flex;align-items:center;gap:24px;box-shadow:0 14px 40px rgba(27,58,83,0.12)">
-      <div style="width:96px;height:96px;background:#fff;border:1px solid #E7DECF;border-radius:12px;padding:7px;flex:none">{{ qrSvg }}</div>
+      <div style="width:96px;height:96px;background:#fff;border:1px solid #E7DECF;border-radius:12px;padding:7px;flex:none">{{ qrShareSvg }}</div>
       <div style="flex:1">
         <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:18px;color:#123A66;margin-bottom:12px">Scan or copy the link</div>
         <div style="display:flex;gap:10px;align-items:center;background:#FBF6EE;border:1px solid #E7DECF;border-radius:10px;padding:10px 14px;max-width:420px">
@@ -1104,6 +1104,7 @@ class Component extends DCLogic {
       if (saved && saved.name && Date.now() - saved.at < 1000 * 60 * 60 * 24 * 90) this.setState({ referrer: saved.name });
     } catch (e) {}
     const slug = path.replace(/^\//, '').toLowerCase();
+    if (slug === 'refer') { this.go('refer'); return; }
     if (slug) {
       const p = this.properties.find(x => x.slug === slug);
       if (p) this.open(p.id);
@@ -1384,6 +1385,7 @@ class Component extends DCLogic {
       onCopyShare: () => this.copyText('https://ccirents.com/' + sel.slug, 'share'),
       copyShareLabel: st.copied === 'share' ? 'Copied' : 'Copy',
       hasReferrer: !!st.referrer, referrerName: st.referrer,
+      showReferrerBar: !!st.referrer && st.screen !== 'apply',
       onCopyReferrer: () => this.copyText(st.referrer, 'referrer'),
       copyReferrerLabel: st.copied === 'referrer' ? 'Copied' : 'Copy',
       hasApplyProperty: !!(st.af && st.af.property),
@@ -1396,6 +1398,8 @@ class Component extends DCLogic {
       onSort:(e)=>this.setState({sort:e.target.value}),
       campusChips, availChips, tabs,
       tabOverview: st.tab==='overview', tabTour: st.tab==='tour', tabGallery: st.tab==='gallery', tabLocation: st.tab==='location',
+      qrHomeSvg: this.qr('https://ccirents.com/refer'),
+      qrShareSvg: this.qr('https://ccirents.com/' + sel.slug),
       qrSvg: this.qr('https://ccirents.com/r/' + (this.slugify(st.rfName) || 'your-name')),
       applyOptions: live,
       af: st.af,
