@@ -968,15 +968,17 @@ class Component extends DCLogic {
     copied: '',
     reviews: [],
     submittedMode: 'apply',
+    liveListings: null,
   };
 
   // ===== Buildium listings =====
   // A unit listed in Buildium shows here as available, and its button opens that
-  // Buildium listing (photos, details, Apply for this unit). Key = the unit's address
-  // below; listingId = the number at the end of the listing's web address,
-  // e.g. cci2002.managebuilding.com/Resident/public/rentals/45038; avail = the
-  // Available date in Buildium as YYYY-MM-DD (shown with its year; a date already
-  // past shows as "Available now"). Remove the line when the listing comes down.
+  // Buildium listing (photos, details, Apply for this unit). On load the site asks
+  // /.netlify/functions/buildium-listings, which reads CCI's public Buildium rentals
+  // page (refreshed about every 15 minutes), so listing or taking down a unit in
+  // Buildium is all it takes. The table below is only the fallback, used when
+  // Buildium can't be read. Key = the unit's address below; listingId = the number at
+  // the end of the listing's web address; avail = Available date as YYYY-MM-DD.
   buildiumRentals = 'https://cci2002.managebuilding.com/Resident/public/rentals';
   listings = {
     '3804 Baldwin Avenue · Unit 2': { listingId: 48510, avail: '2027-06-05' },
@@ -984,12 +986,43 @@ class Component extends DCLogic {
     '3826 Baldwin Avenue · Unit 1': { listingId: 45037, avail: '2027-08-01' },
     '3834 Baldwin Avenue · Unit 1': { listingId: 45038, avail: '2027-08-01' },
   };
+  // "3810 Baldwin Avenue #2" and "3810 Baldwin Avenue · Unit 2" both become "3810 baldwin|2".
+  unitKey = (addr) => {
+    const a = String(addr || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const um = /(?:#|·\s*unit|\bunit|\bapt\.?)\s*([a-z0-9]+)\s*$/.exec(a);
+    const base = um ? a.slice(0, um.index) : a;
+    const words = base.replace(/[.,·]/g, ' ').split(' ').filter(Boolean);
+    let street = words[1] || '';
+    if (street === 'st') street = 'saint';
+    return (words[0] || '') + ' ' + street + '|' + (um ? um[1] : '');
+  };
+  loadLiveListings = () => {
+    if (typeof fetch === 'undefined') return;
+    fetch('/.netlify/functions/buildium-listings').then(r => r.ok ? r.json() : null).then(data => {
+      if (!data || data.ok !== true || !Array.isArray(data.listings)) return;
+      const byKey = {};
+      this.properties.forEach(p => (p.units || []).forEach(u => { byKey[this.unitKey(u.address)] = u.address; }));
+      const live = {};
+      data.listings.forEach(l => {
+        const addr = byKey[this.unitKey(l && l.address)];
+        if (!addr || !l.listingId) return;
+        const old = this.listings[addr];
+        const avail = l.avail || (old && old.listingId === l.listingId ? old.avail : '');
+        live[addr] = { listingId: l.listingId, avail };
+      });
+      // Map popups are drawn once, so redraw them with the new counts.
+      Object.values(this.maps || {}).forEach(r => { try { r.map.remove(); } catch (e) {} });
+      this.maps = {};
+      this.setState({ liveListings: live });
+    }).catch(() => {});
+  };
   unitsWithListings = (p) => (p.units || []).map(u => {
-    const l = this.listings[u.address];
+    const l = (this.state.liveListings || this.listings)[u.address];
     return l ? { ...u, status:'available', availDate:this.availText(l.avail), listingUrl:this.buildiumRentals + '/' + l.listingId } : u;
   });
   availText = (iso) => {
     const [y, m, d] = String(iso || '').split('-').map(Number);
+    if (iso === 'now') return 'now';
     if (!y || !m || !d) return '';
     if (new Date(y, m - 1, d) <= new Date()) return 'now';
     return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + d + ', ' + y;
@@ -1154,6 +1187,7 @@ class Component extends DCLogic {
   componentDidMount() {
     this.readRoute();
     this.ensureMap();
+    this.loadLiveListings();
     if (typeof fetch !== 'undefined') {
       fetch('reviews.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : []).then(list => {
         if (Array.isArray(list)) this.setState({ reviews: list.filter(x => x && x.quote && x.name) });
