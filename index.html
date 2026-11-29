@@ -998,7 +998,7 @@ class Component extends DCLogic {
   };
   loadLiveListings = () => {
     if (typeof fetch === 'undefined') return;
-    fetch('/.netlify/functions/buildium-listings-TEST-MISSING').then(r => r.ok ? r.json() : null).then(data => {
+    fetch('/.netlify/functions/buildium-listings').then(r => r.ok ? r.json() : null).then(data => {
       if (!data || data.ok !== true || !Array.isArray(data.listings)) return;
       const byKey = {};
       this.properties.forEach(p => (p.units || []).forEach(u => { byKey[this.unitKey(u.address)] = u.address; }));
