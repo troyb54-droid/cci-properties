@@ -980,12 +980,7 @@ class Component extends DCLogic {
   // Buildium can't be read. Key = the unit's address below; listingId = the number at
   // the end of the listing's web address; avail = Available date as YYYY-MM-DD.
   buildiumRentals = 'https://cci2002.managebuilding.com/Resident/public/rentals';
-  listings = {
-    '3804 Baldwin Avenue · Unit 2': { listingId: 48510, avail: '2027-06-05' },
-    '3810 Baldwin Avenue · Unit 2': { listingId: 44660, avail: '2027-06-05' },
-    '3826 Baldwin Avenue · Unit 1': { listingId: 45037, avail: '2027-08-01' },
-    '3834 Baldwin Avenue · Unit 1': { listingId: 45038, avail: '2027-08-01' },
-  };
+  listings = {}; // TEST: built-in list emptied to prove the live read
   // "3810 Baldwin Avenue #2" and "3810 Baldwin Avenue · Unit 2" both become "3810 baldwin|2".
   unitKey = (addr) => {
     const a = String(addr || '').toLowerCase().replace(/\s+/g, ' ').trim();
