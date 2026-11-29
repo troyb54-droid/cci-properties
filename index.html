@@ -585,9 +585,14 @@
         <div style="display:flex;justify-content:space-between;background:#fff;padding:11px 14px"><span style="font-size:14px;color:#7A7A72">Availability</span><span style="font-size:14px;font-weight:700;color:{{ sel.availColor }}">{{ sel.availLabel }}</span></div>
         <div style="display:flex;justify-content:space-between;background:#fff;padding:11px 14px"><span style="font-size:14px;color:#7A7A72">Utilities</span><span style="font-size:14px;font-weight:700;color:#123A66">Water included</span></div>
       </div>
+      <sc-if value="{{ sel.hasOpenListing }}" hint-placeholder-val="{{ false }}">
+        <button style="width:100%;background:#E8B21E;color:#0A2240;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;margin-bottom:10px" style-hover="background:#C99A2E" onClick="{{ sel.onOpenListing }}">{{ sel.openListingLabel }}</button>
+      </sc-if>
       <button style="width:100%;background:#123A66;color:#fff;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;margin-bottom:10px" style-hover="background:#0A2240" onClick="{{ onWaitlistSel }}">Join the waitlist</button>
       <button style="width:100%;background:#fff;color:#123A66;border:1.5px solid #123A66;border-radius:12px;padding:13px;font-size:15px;font-weight:700;cursor:pointer" style-hover="background:#FBF6EE" onClick="{{ onContact }}">Ask a question</button>
-      <p style="font-size:12.5px;color:#9A9A92;text-align:center;margin:14px 0 0">No open units right now — join the waitlist and you'll hear first. Leasing runs securely through Buildium.</p>
+      <sc-if value="{{ sel.isFullyLeased }}" hint-placeholder-val="{{ true }}">
+        <p style="font-size:12.5px;color:#9A9A92;text-align:center;margin:14px 0 0">No open units right now — join the waitlist and you'll hear first. Leasing runs securely through Buildium.</p>
+      </sc-if>
     </div>
   </div>
 </div>
@@ -965,6 +970,22 @@ class Component extends DCLogic {
     submittedMode: 'apply',
   };
 
+  // ===== Buildium listings =====
+  // A unit listed in Buildium shows here as available, and its button opens that
+  // Buildium listing (photos, details, Apply for this unit). Key = the unit's address
+  // below; listingId = the number at the end of the listing's web address,
+  // e.g. cci2002.managebuilding.com/Resident/public/rentals/45038. Remove the line
+  // when the listing comes down.
+  buildiumRentals = 'https://cci2002.managebuilding.com/Resident/public/rentals';
+  listings = {
+    '3834 Baldwin Avenue · Unit 1': { listingId: 45038, availDate: 'Aug 1, 2027' },
+  };
+  unitsWithListings = (p) => (p.units || []).map(u => {
+    const l = this.listings[u.address];
+    return l ? { ...u, status:'available', availDate:l.availDate, listingUrl:this.buildiumRentals + '/' + l.listingId } : u;
+  });
+  openListing = (url) => { if (typeof window !== 'undefined') window.open(url, '_blank', 'noopener'); };
+
   // ===== Portfolio model: each BUILDING (overarching address) contains UNITS =====
   // Unit status: 'available' | 'upcoming' | 'leased'. Set a unit to 'available'
   // (with availDate) the moment it opens and it flows to every filter + badge.
@@ -1168,6 +1189,7 @@ class Component extends DCLogic {
       bounds.push(c);
       const multi = false;
       const unitCount = (p.units || []).length;
+      const openCount = this.unitsWithListings(p).filter(u => u.status === 'available').length;
       const pinName = p.name;
       const fill = soon ? '#8A8A82' : '#E8B21E';
       const pinTxt = String(idx + 1);
@@ -1178,7 +1200,7 @@ class Component extends DCLogic {
       });
       const m = L.marker(c, { icon }).addTo(map);
       const priceLine = soon ? '<div style="font-size:12px;font-weight:700;color:#8A8A82;margin-top:2px">Coming 2027</div>'
-        : '<div style="font-size:12px;color:#5C5C56;margin-top:3px">'+(multi ? 'Duplex' : p.type)+' · '+unitCount+' units · <b style="color:#123A66">from '+fmt(p.rent)+'</b>/mo</div><div style="font-size:11px;font-weight:700;color:#8A8A82;margin-top:3px">Fully leased — waitlist open</div>';
+        : '<div style="font-size:12px;color:#5C5C56;margin-top:3px">'+(multi ? 'Duplex' : p.type)+' · '+unitCount+' units · <b style="color:#123A66">from '+fmt(p.rent)+'</b>/mo</div>'+(openCount ? '<div style="font-size:11px;font-weight:700;color:#1E7A45;margin-top:3px">'+openCount+' of '+unitCount+' available</div>' : '<div style="font-size:11px;font-weight:700;color:#8A8A82;margin-top:3px">Fully leased — waitlist open</div>');
       const btn = soon ? '' : '<div data-open="'+p.id+'" style="margin-top:8px;background:#123A66;color:#fff;font-size:12.5px;font-weight:700;text-align:center;padding:7px 10px;border-radius:8px;cursor:pointer">View units &rarr;</div>';
       m.bindPopup(
         '<div style="font-family:DM Sans,sans-serif;min-width:170px;padding:2px">'
@@ -1276,7 +1298,7 @@ class Component extends DCLogic {
       leased:    { label:'Leased',        bg:'#EFEAE0', color:'#8A8A82' },
     };
     const decorate = (p) => {
-      const units = p.units || [];
+      const units = this.unitsWithListings(p);
       const unitCount = units.length;
       const availCount = units.filter(u => u.status === 'available').length;
       const upcomingCount = units.filter(u => u.status === 'upcoming').length;
@@ -1301,6 +1323,9 @@ class Component extends DCLogic {
         isGroup: p.beds >= 4,
         availLabel, availBg, availColor, availCount, upcomingCount,
         isFullyLeased: p.status !== 'comingsoon' && availCount === 0,
+        hasOpenListing: units.some(u => u.listingUrl),
+        openListingLabel: (() => { const u = units.find(x => x.listingUrl); return u ? 'See ' + u.address.replace(' Avenue', '').replace(' · Unit ', ' #') + ' →' : ''; })(),
+        onOpenListing: () => { const u = units.find(x => x.listingUrl); if (u) this.openListing(u.listingUrl); },
         onOpen: () => this.open(p.id),
         unitRows: units.map((u, i) => {
           const m = statusMeta[u.status] || statusMeta.leased;
@@ -1308,8 +1333,8 @@ class Component extends DCLogic {
             ...u, idx: i,
             statusLabel: (u.status === 'available' && u.availDate) ? 'Available ' + u.availDate : m.label,
             pillStyle: 'background:' + m.bg + ';color:' + m.color + ';font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap;flex:none',
-            actionLabel: u.status === 'available' ? 'Apply →' : 'Notify me',
-            onAction: () => (u.status === 'available' ? this.applyFor(p.name, u.unit) : this.waitlistFor(p.name, u.unit)),
+            actionLabel: u.listingUrl ? 'See listing →' : (u.status === 'available' ? 'Apply →' : 'Notify me'),
+            onAction: () => (u.listingUrl ? this.openListing(u.listingUrl) : (u.status === 'available' ? this.applyFor(p.name, u.unit) : this.waitlistFor(p.name, u.unit))),
           };
         }),
       };
