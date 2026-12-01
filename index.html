@@ -859,6 +859,10 @@
     <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:44px;letter-spacing:-1px;color:#123A66;margin:0 0 12px">Life around East Campus</h1>
     <p style="font-size:16.5px;line-height:1.6;color:#5C5C56;margin:0">Our homes sit in one of Lincoln's most convenient student pockets — walk to class, run errands in five minutes, and you're a quick trip from the Haymarket when it's time to go out.</p>
   </div>
+  <figure style="margin:0 0 30px">
+    <image-slot id="cci-hood-hero" src="/assets/photos/east-campus-dairy-store.jpg" style="width:100%;height:380px;display:block" shape="rounded" radius="20" placeholder="Photo coming soon"></image-slot>
+    <figcaption style="font-size:13.5px;color:#7A7A72;margin-top:8px">The East Campus Visitors Center &amp; Dairy Store, a short walk from our homes.</figcaption>
+  </figure>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px">
     <sc-for list="{{ hoodAreas }}" as="a" hint-placeholder-count="4">
       <div style="background:#fff;border:1px solid #E7DECF;border-radius:20px;overflow:hidden">
@@ -1087,6 +1091,7 @@ class Component extends DCLogic {
         { unit:'Unit 2', address:'4542 Saint Paul Avenue · Unit 2', status:'leased' },
       ] },
     { id:'holdrege', slug:'3905-holdrege', name:'3905 Holdrege', type:'Single-family home', campusLabel:'UNL East Campus',
+      photos:['/assets/photos/holdrege-front.jpg'],
       campuses:['East Campus'], beds:4, baths:2, sqft:2100, rent:2200, perPerson:550,
       status:'active', walkText:'10 min walk to East Campus',
       neighborhood:'East Campus corridor',
@@ -1117,7 +1122,7 @@ class Component extends DCLogic {
 
   hood = {
     areas: [
-      { name:'UNL East Campus', slotId:'cci-hood-east', icon:'🎓', mapQ:'UNL East Campus Lincoln NE',
+      { name:'UNL East Campus', slotId:'cci-hood-east', photo:'/assets/photos/east-campus-street.jpg', icon:'🎓', mapQ:'UNL East Campus Lincoln NE',
         blurb:'Dairy Store ice cream, the rec fields, and the College of Ag — most of our homes are a 5–12 minute walk to class.',
         items:[ {label:'UNL Dairy Store', q:'UNL Dairy Store Lincoln NE'}, {label:'East Campus Rec', q:'East Campus Recreation Center Lincoln NE'}, {label:'College of Ag', q:'UNL College of Agricultural Sciences Lincoln NE'} ] },
       { name:'48th & Cornhusker errands', slotId:'cci-hood-errands', icon:'🛒', mapQ:'48th and Cornhusker Hwy Lincoln NE',
