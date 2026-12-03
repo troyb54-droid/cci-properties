@@ -32,6 +32,7 @@
 </style>
 <style>
   /* Phone and small-tablet layout. Desktop is unchanged: everything below only applies at 760px wide or less. */
+    video.cci-walk{display:block;width:100%;aspect-ratio:9/16;max-height:560px;object-fit:contain;background:#0A2240;border-radius:20px}
   @media (max-width: 760px){
     html,body{overflow-x:clip}
     /* every multi-column grid stacks into one column, unless it is marked to keep two */
@@ -65,7 +66,7 @@
     /* cards and bands */
     .m-band{padding:30px 22px !important}
     /* image-slot is a custom element, so it is sized by id or by its container */
-    #cci-tour-1,#cci-tour-2,#cci-detail-video{height:220px !important}
+    #cci-detail-video{height:220px !important}
     .m-social image-slot{height:220px !important}
     #cci-detail-hero{height:250px !important}
     .m-galside{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:auto !important}
@@ -200,21 +201,15 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
         <div>
           <div style="position:relative;border-radius:20px;overflow:hidden">
-            <image-slot id="cci-tour-1" style="width:100%;height:300px;display:block" shape="rounded" radius="20" placeholder="Video tour coming soon — 4 bedroom standard plan"></image-slot>
-            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
-              <div style="width:66px;height:66px;border-radius:50%;background:rgba(232,178,30,0.95);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.25)"><div style="width:0;height:0;border-left:20px solid #0A2240;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px"></div></div>
-            </div>
-            <div style="position:absolute;left:16px;bottom:14px;background:rgba(18,41,59,0.82);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;pointer-events:none">4 bedroom standard plan · Video walkthrough</div>
+            <video id="cci-tour-1-video" class="cci-walk" controls muted playsinline preload="none" poster="/assets/videos/standard-plan-poster.jpg" aria-label="4 bedroom standard plan video walkthrough"><source src="/assets/videos/standard-plan-walkthrough.mp4" type="video/mp4"></video>
+            <div style="position:absolute;left:14px;top:14px;background:rgba(18,41,59,0.82);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;pointer-events:none;z-index:1">4 bedroom standard plan · Video walkthrough</div>
           </div>
           <p style="font-size:15px;color:#B9C7D2;margin:12px 4px 0">A large primary suite with its own double-sink bath, plus three more bedrooms.</p>
         </div>
         <div>
           <div style="position:relative;border-radius:20px;overflow:hidden">
-            <image-slot id="cci-tour-2" style="width:100%;height:300px;display:block" shape="rounded" radius="20" placeholder="Video tour coming soon — 4 bedroom corner lot plan"></image-slot>
-            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
-              <div style="width:66px;height:66px;border-radius:50%;background:rgba(232,178,30,0.95);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.25)"><div style="width:0;height:0;border-left:20px solid #0A2240;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px"></div></div>
-            </div>
-            <div style="position:absolute;left:16px;bottom:14px;background:rgba(18,41,59,0.82);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;pointer-events:none">4 bedroom corner lot plan · Video walkthrough</div>
+            <video id="cci-tour-2-video" class="cci-walk" controls muted playsinline preload="none" poster="/assets/videos/corner-lot-poster.jpg" aria-label="4 bedroom corner lot plan video walkthrough"><source src="/assets/videos/corner-lot-walkthrough.mp4" type="video/mp4"></video>
+            <div style="position:absolute;left:14px;top:14px;background:rgba(18,41,59,0.82);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;pointer-events:none;z-index:1">4 bedroom corner lot plan · Video walkthrough</div>
           </div>
           <p style="font-size:15px;color:#B9C7D2;margin:12px 4px 0">Four bedrooms close in size, so nobody draws the short straw.</p>
         </div>
@@ -549,11 +544,19 @@
       </sc-if>
 
       <sc-if value="{{ tabTour }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ hasPlanVideos }}" hint-placeholder-val="{{ true }}">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div><div style="font-size:14px;font-weight:700;color:#123A66;margin:0 0 8px">4 bedroom standard plan</div><div style="border-radius:20px;overflow:hidden"><video id="cci-detail-video-1" class="cci-walk" controls muted playsinline preload="none" poster="/assets/videos/standard-plan-poster.jpg" aria-label="4 bedroom standard plan video walkthrough"><source src="/assets/videos/standard-plan-walkthrough.mp4" type="video/mp4"></video></div></div>
+            <div><div style="font-size:14px;font-weight:700;color:#123A66;margin:0 0 8px">4 bedroom corner lot plan</div><div style="border-radius:20px;overflow:hidden"><video id="cci-detail-video-2" class="cci-walk" controls muted playsinline preload="none" poster="/assets/videos/corner-lot-poster.jpg" aria-label="4 bedroom corner lot plan video walkthrough"><source src="/assets/videos/corner-lot-walkthrough.mp4" type="video/mp4"></video></div></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noPlanVideos }}" hint-placeholder-val="{{ false }}">
         <div style="position:relative;border-radius:20px;overflow:hidden">
           <image-slot id="cci-detail-video" style="width:100%;height:380px;display:block" shape="rounded" radius="20" placeholder="Video tour coming soon"></image-slot>
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
             <div style="width:74px;height:74px;border-radius:50%;background:rgba(232,178,30,0.96);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.3)"><div style="width:0;height:0;border-left:22px solid #0A2240;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px"></div></div>
           </div>
+        </sc-if>
         </div>
         <p style="font-size:15px;color:#7A7A72;margin:16px 0 0;text-align:center">Video walkthrough — kitchen, bedrooms, in-unit laundry, and the walk to campus.</p>
       </sc-if>
@@ -1499,6 +1502,7 @@ class Component extends DCLogic {
       onHeroAvail:(e)=>this.setState({fAvail:e.target.value}),
       onSort:(e)=>this.setState({sort:e.target.value}),
       campusChips, availChips, tabs,
+      hasPlanVideos: /duplex/i.test(selRaw.type||''), noPlanVideos: !/duplex/i.test(selRaw.type||''),
       tabOverview: st.tab==='overview', tabTour: st.tab==='tour', tabGallery: st.tab==='gallery', tabLocation: st.tab==='location',
       qrHomeSvg: this.qr('https://ccirents.com/refer'),
       qrShareSvg: this.qr('https://ccirents.com/' + sel.slug),
