@@ -32,6 +32,10 @@
 </style>
 <style>
   /* Phone and small-tablet layout. Desktop is unchanged: everything below only applies at 760px wide or less. */
+    .cci-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border:0;border-radius:50%;background:rgba(232,178,30,0.95);box-shadow:0 8px 24px rgba(0,0,0,0.3);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;padding:0}
+    .cci-play span{display:block;width:0;height:0;border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:22px solid #12293B;margin-left:6px}
+    .cci-play:hover{background:#F2C230}
+    [data-playing] > .cci-play{display:none}
     video.cci-walk{display:block;width:100%;aspect-ratio:9/16;max-height:560px;object-fit:contain;background:#0A2240;border-radius:20px}
   @media (max-width: 760px){
     html,body{overflow-x:clip}
@@ -201,14 +205,14 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
         <div>
           <div style="position:relative;border-radius:20px;overflow:hidden">
-            <video id="cci-tour-1-video" class="cci-walk" controls muted playsinline preload="none" poster="/assets/videos/standard-plan-poster.jpg" aria-label="4 bedroom standard plan video walkthrough"><source src="/assets/videos/standard-plan-walkthrough.mp4" type="video/mp4"></video>
+            <video id="cci-tour-1-video" class="cci-walk" controls="controls" muted="muted" sc-camel-plays-inline="true" preload="none" poster="/assets/videos/standard-plan-poster.jpg" aria-label="4 bedroom standard plan video walkthrough"><source src="/assets/videos/standard-plan-walkthrough.mp4" type="video/mp4"></video><button type="button" class="cci-play" aria-label="Play video"><span></span></button>
             <div style="position:absolute;left:14px;top:14px;background:rgba(18,41,59,0.82);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;pointer-events:none;z-index:1">4 bedroom standard plan · Video walkthrough</div>
           </div>
           <p style="font-size:15px;color:#B9C7D2;margin:12px 4px 0">4 bed, 3 bath, 2,000 sq ft: that's 500 sq ft per person. See the stainless kitchen, walk-in pantry and upstairs laundry.</p>
         </div>
         <div>
           <div style="position:relative;border-radius:20px;overflow:hidden">
-            <video id="cci-tour-2-video" class="cci-walk" controls muted playsinline preload="none" poster="/assets/videos/corner-lot-poster.jpg" aria-label="4 bedroom corner lot plan video walkthrough"><source src="/assets/videos/corner-lot-walkthrough.mp4" type="video/mp4"></video>
+            <video id="cci-tour-2-video" class="cci-walk" controls="controls" muted="muted" sc-camel-plays-inline="true" preload="none" poster="/assets/videos/corner-lot-poster.jpg" aria-label="4 bedroom corner lot plan video walkthrough"><source src="/assets/videos/corner-lot-walkthrough.mp4" type="video/mp4"></video><button type="button" class="cci-play" aria-label="Play video"><span></span></button>
             <div style="position:absolute;left:14px;top:14px;background:rgba(18,41,59,0.82);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;pointer-events:none;z-index:1">4 bedroom corner lot plan · Video walkthrough</div>
           </div>
           <p style="font-size:15px;color:#B9C7D2;margin:12px 4px 0">4 bed, 3 bath, 2,000 sq ft: that's 500 sq ft per person. See the off-street parking, stainless kitchen and upstairs laundry.</p>
@@ -546,8 +550,8 @@
       <sc-if value="{{ tabTour }}" hint-placeholder-val="{{ false }}">
         <sc-if value="{{ hasPlanVideos }}" hint-placeholder-val="{{ true }}">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-            <div><div style="font-size:14px;font-weight:700;color:#123A66;margin:0 0 8px">4 bedroom standard plan</div><div style="border-radius:20px;overflow:hidden"><video id="cci-detail-video-1" class="cci-walk" controls muted playsinline preload="none" poster="/assets/videos/standard-plan-poster.jpg" aria-label="4 bedroom standard plan video walkthrough"><source src="/assets/videos/standard-plan-walkthrough.mp4" type="video/mp4"></video></div></div>
-            <div><div style="font-size:14px;font-weight:700;color:#123A66;margin:0 0 8px">4 bedroom corner lot plan</div><div style="border-radius:20px;overflow:hidden"><video id="cci-detail-video-2" class="cci-walk" controls muted playsinline preload="none" poster="/assets/videos/corner-lot-poster.jpg" aria-label="4 bedroom corner lot plan video walkthrough"><source src="/assets/videos/corner-lot-walkthrough.mp4" type="video/mp4"></video></div></div>
+            <div><div style="font-size:14px;font-weight:700;color:#123A66;margin:0 0 8px">4 bedroom standard plan</div><div style="position:relative;border-radius:20px;overflow:hidden"><video id="cci-detail-video-1" class="cci-walk" controls="controls" muted="muted" sc-camel-plays-inline="true" preload="none" poster="/assets/videos/standard-plan-poster.jpg" aria-label="4 bedroom standard plan video walkthrough"><source src="/assets/videos/standard-plan-walkthrough.mp4" type="video/mp4"></video><button type="button" class="cci-play" aria-label="Play video"><span></span></button></div></div>
+            <div><div style="font-size:14px;font-weight:700;color:#123A66;margin:0 0 8px">4 bedroom corner lot plan</div><div style="position:relative;border-radius:20px;overflow:hidden"><video id="cci-detail-video-2" class="cci-walk" controls="controls" muted="muted" sc-camel-plays-inline="true" preload="none" poster="/assets/videos/corner-lot-poster.jpg" aria-label="4 bedroom corner lot plan video walkthrough"><source src="/assets/videos/corner-lot-walkthrough.mp4" type="video/mp4"></video><button type="button" class="cci-play" aria-label="Play video"><span></span></button></div></div>
           </div>
         </sc-if>
         <sc-if value="{{ noPlanVideos }}" hint-placeholder-val="{{ false }}">
@@ -1539,5 +1543,18 @@ class Component extends DCLogic {
 <form name="application" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="property"><input name="name"><input name="school"><input name="email"><input name="phone"><input name="movein"><input name="source"><textarea name="message"></textarea></form>
 <form name="tour" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="referredby"><input name="subject"><input name="property"><input name="name"><input name="email"><input name="phone"><input name="date"><input name="time"><textarea name="message"></textarea></form>
 <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="name"><input name="email"><textarea name="message"></textarea></form>
+<script>
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.cci-play'); if(!b) return;
+    var v=b.parentElement.querySelector('video.cci-walk'); if(!v) return;
+    b.parentElement.setAttribute('data-playing','');
+    v.controls=true; var p=v.play(); if(p&&p.catch) p.catch(function(){ b.parentElement.removeAttribute('data-playing'); });
+  });
+  function mark(e){ var v=e.target; if(!v||!v.classList||!v.classList.contains('cci-walk')) return;
+    if(e.type==='play') v.parentElement.setAttribute('data-playing',''); else v.parentElement.removeAttribute('data-playing'); }
+  ['play','pause','ended'].forEach(function(t){ document.addEventListener(t,mark,true); });
+})();
+</script>
 </body>
 </html>
