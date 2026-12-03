@@ -32,10 +32,13 @@
 </style>
 <style>
   /* Phone and small-tablet layout. Desktop is unchanged: everything below only applies at 760px wide or less. */
-    .cci-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border:0;border-radius:50%;background:rgba(232,178,30,0.95);box-shadow:0 8px 24px rgba(0,0,0,0.3);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;padding:0}
+    .cci-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border:0;border-radius:50%;background:#E8B21E;box-shadow:0 8px 24px rgba(0,0,0,0.3);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;padding:0}
     .cci-play span{display:block;width:0;height:0;border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:22px solid #12293B;margin-left:6px}
     .cci-play:hover{background:#F2C230}
     [data-playing] > .cci-play{display:none}
+    /* hide the phone browser's own white play circle so only our gold one shows */
+    video.cci-walk::-webkit-media-controls-overlay-play-button{display:none !important;-webkit-appearance:none;opacity:0}
+    video.cci-walk::-webkit-media-controls-start-playback-button{display:none !important;-webkit-appearance:none;opacity:0}
     video.cci-walk{display:block;width:100%;aspect-ratio:9/16;max-height:560px;object-fit:contain;background:#0A2240;border-radius:20px}
   @media (max-width: 760px){
     html,body{overflow-x:clip}
