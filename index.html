@@ -680,9 +680,12 @@
         <label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Which property would you like to tour?</label>
         <select style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66;font-weight:600;cursor:pointer;margin-bottom:18px" value="{{ tf.property }}" onChange="{{ onTfProperty }}">
           <option value="">Select a property…</option>
-          <sc-for list="{{ applyOptions }}" as="o" hint-placeholder-count="4">
-            <option value="{{ o.name }}">{{ o.name }} — from {{ o.rentText }}/mo</option>
-          </sc-for>
+          <!-- Static list: a template loop inside <select> rendered blank options. Keep in step with the properties list below. -->
+          <option value="2253 Orchard">2253 Orchard</option>
+          <option value="38th &amp; Baldwin">38th &amp; Baldwin</option>
+          <option value="45th &amp; St. Paul">45th &amp; St. Paul</option>
+          <option value="3905 Holdrege">3905 Holdrege</option>
+          <option value="Not sure yet">Not sure yet, show me what's open</option>
         </select>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
           <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Full name</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Jordan Reyes" value="{{ tf.name }}" onChange="{{ onTfName }}"></div>

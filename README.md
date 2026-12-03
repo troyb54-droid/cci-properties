@@ -29,8 +29,12 @@ Separate several reviews with commas. Delete them all (leave `[]`) to hide the s
 
 ## Forms
 
-Apply, Tour, Contact/Waitlist forms submit to Netlify Forms (names: `application`, `tour`, `contact`).
-In Netlify: Forms -> enable form detection, then Forms -> Form notifications -> Email notification to ccimail2002@gmail.com.
+- Contact page, "Join the waitlist" and "Submit a review" all send the Netlify form `contact`.
+- "Schedule a tour" sends the Netlify form `tour` (includes the referrer's name when the visitor came from a /r/ link).
+- "Apply" opens the Buildium applicant center; Buildium handles those (the `application` Netlify form is no longer used).
+- Submissions are stored in Netlify (Forms tab). To get them by email, Netlify -> project ccirents -> Forms ->
+  Submission notifications -> add an Email notification to ccimail2002@gmail.com for any form,
+  then click Confirm in the confirmation email Netlify sends to that inbox.
 
 ## Updating units, rent and availability
 
