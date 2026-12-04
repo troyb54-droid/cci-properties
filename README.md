@@ -30,6 +30,7 @@ Separate several reviews with commas. Delete them all (leave `[]`) to hide the s
 ## Forms
 
 - Contact page, "Join the waitlist" and "Submit a review" all send the Netlify form `contact`.
+- Every form asks for name, mobile phone (type=tel, "we text") and email, all required, plus a message box. Phone arrives as the `phone` field.
 - "Schedule a tour" sends the Netlify form `tour` (includes the referrer's name when the visitor came from a /r/ link).
 - "Apply" opens the Buildium applicant center; Buildium handles those (the `application` Netlify form is no longer used).
 - Submissions are stored in Netlify (Forms tab). To get them by email, Netlify -> project ccirents -> Forms ->

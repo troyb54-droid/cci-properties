@@ -717,15 +717,16 @@
           <option value="Not sure yet">Not sure yet, show me what's open</option>
         </select>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
-          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Full name</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Jordan Reyes" value="{{ tf.name }}" onChange="{{ onTfName }}"></div>
-          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Email</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="you@huskers.unl.edu" value="{{ tf.email }}" onChange="{{ onTfEmail }}"></div>
+          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Full name</label><input sc-camel-auto-complete="name" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Jordan Reyes" value="{{ tf.name }}" onChange="{{ onTfName }}"></div>
+          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Email</label><input type="email" sc-camel-auto-complete="email" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="you@huskers.unl.edu" value="{{ tf.email }}" onChange="{{ onTfEmail }}"></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
-          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Phone</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ tf.phone }}" onChange="{{ onTfPhone }}"></div>
+          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ tf.phone }}" onChange="{{ onTfPhone }}"></div>
           <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Preferred date</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Sat, May 9" value="{{ tf.date }}" onChange="{{ onTfDate }}"></div>
         </div>
         <div style="margin-bottom:18px"><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Tour type &amp; best time</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="In-person, video walkthrough, or group tour — afternoons best" value="{{ tf.time }}" onChange="{{ onTfTime }}"></div>
         <div style="margin-bottom:18px"><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Anything else?</label><textarea style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66;min-height:96px;resize:vertical" placeholder="Bringing roommates, questions about the unit…" value="{{ tf.message }}" onChange="{{ onTfMessage }}"></textarea></div>
+        <sc-if value="{{ hasTfError }}" hint-placeholder-val="{{ false }}"><div style="background:#FBE9E7;border:1px solid #E8B4AC;color:#9A2F22;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;margin-bottom:12px">{{ tfError }}</div></sc-if>
         <button style="width:100%;background:#123A66;color:#fff;border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:800;cursor:pointer;margin-top:6px" style-hover="background:#0A2240" onClick="{{ submitTour }}">Request my tour →</button>
         <div style="text-align:center;font-size:12.5px;color:#9A9A92;margin-top:12px">Goes to ccimail2002@gmail.com · we'll confirm a time within one business day</div>
       </div>
@@ -753,11 +754,15 @@
       <sc-if value="{{ notContacted }}" hint-placeholder-val="{{ true }}">
         <div style="background:#fff;border:1px solid #E7DECF;border-radius:22px;padding:28px;box-shadow:0 10px 34px rgba(27,58,83,0.06)">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
-            <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Name</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Your name" value="{{ cf.name }}" onChange="{{ onCfName }}"></div>
-            <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Email</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="you@email.com" value="{{ cf.email }}" onChange="{{ onCfEmail }}"></div>
+            <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Name</label><input sc-camel-auto-complete="name" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Your name" value="{{ cf.name }}" onChange="{{ onCfName }}"></div>
+            <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Email</label><input type="email" sc-camel-auto-complete="email" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="you@email.com" value="{{ cf.email }}" onChange="{{ onCfEmail }}"></div>
           </div>
-          <div style="margin-bottom:16px"><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Subject</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Tour request, availability, referral…" value="{{ cf.subject }}" onChange="{{ onCfSubject }}"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+            <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ cf.phone }}" onChange="{{ onCfPhone }}"></div>
+            <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Subject</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Tour request, availability, referral…" value="{{ cf.subject }}" onChange="{{ onCfSubject }}"></div>
+          </div>
           <div style="margin-bottom:18px"><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Message</label><textarea style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66;min-height:120px;resize:vertical" placeholder="Tell us what you're looking for…" value="{{ cf.message }}" onChange="{{ onCfMessage }}"></textarea></div>
+          <sc-if value="{{ hasCfError }}" hint-placeholder-val="{{ false }}"><div style="background:#FBE9E7;border:1px solid #E8B4AC;color:#9A2F22;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;margin-bottom:12px">{{ cfError }}</div></sc-if>
           <button style="width:100%;background:#123A66;color:#fff;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#0A2240" onClick="{{ submitContact }}">Send message</button>
         </div>
       </sc-if>
@@ -1029,7 +1034,9 @@ class Component extends DCLogic {
     rfName: '',
     faqOpen: 0,
     af: { property:'', name:'', school:'', email:'', phone:'', movein:'', source:'', message:'' },
-    cf: { name:'', email:'', subject:'', message:'' },
+    cf: { name:'', phone:'', email:'', subject:'', message:'' },
+    cfError: '',
+    tfError: '',
     tf: { property:'', name:'', email:'', phone:'', date:'', time:'', message:'' },
     applyMode: 'apply',
     referrer: '',
@@ -1366,6 +1373,13 @@ class Component extends DCLogic {
     const href = 'mailto:ccimail2002@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
     if (typeof window !== 'undefined') { try { window.location.href = href; } catch (e) {} }
   };
+  // Every form needs name, mobile phone and email so CCI can text or email back (like a Zillow lead).
+  leadError = (x) => {
+    if (!String(x.name || '').trim()) return 'Please add your name.';
+    if (String(x.phone || '').replace(/\D/g, '').length < 10) return 'Please add your mobile number so we can text you back.';
+    if (!/^\S+@\S+\.\S+$/.test(String(x.email || '').trim())) return 'Please add a valid email address.';
+    return '';
+  };
   // Posts to Netlify Forms (form definitions sit at the bottom of the page). If that fails, opens an email instead.
   sendCCI = (subject, lines, formName, fields) => {
     if (typeof fetch === 'undefined' || !formName) { this.mailtoCCI(subject, lines); return; }
@@ -1392,18 +1406,20 @@ class Component extends DCLogic {
   };
   doTour = () => {
     const t = this.state.tf;
+    const err = this.leadError(t);
+    if (err) { this.setState({ tfError: err }); return; }
     this.sendCCI('CCI Tour Request — ' + (t.property || 'General inquiry'), [
       'New tour request from the CCI website', '',
       'Property: ' + (t.property || '—'),
       'Name: ' + (t.name || '—'),
+      'Mobile phone: ' + (t.phone || '—'),
       'Email: ' + (t.email || '—'),
-      'Phone: ' + (t.phone || '—'),
       'Preferred date: ' + (t.date || '—'),
       'Tour type / best time: ' + (t.time || '—'),
       'Referred by: ' + (this.state.referrer || '—'), '',
       'Message:', (t.message || '—'),
     ], 'tour', { ...t, referredby: this.state.referrer || '' });
-    this.setState({ applied:true, submittedMode:'tour' });
+    this.setState({ applied:true, submittedMode:'tour', tfError:'' });
   };
 
   renderVals() {
@@ -1567,10 +1583,14 @@ class Component extends DCLogic {
         : "Thanks — your application for " + (st.af.property || 'CCI') + " just landed in our inbox at ccimail2002@gmail.com with the property details attached. We'll follow up within one business day.",
       applyName: st.af.property || 'CCI',
       cf: st.cf,
-      onCfName:this.bindCf('name'), onCfEmail:this.bindCf('email'), onCfSubject:this.bindCf('subject'), onCfMessage:this.bindCf('message'),
+      onCfName:this.bindCf('name'), onCfPhone:this.bindCf('phone'), onCfEmail:this.bindCf('email'), onCfSubject:this.bindCf('subject'), onCfMessage:this.bindCf('message'),
       submitContact:()=>{ const c = this.state.cf;
-        this.sendCCI('CCI Website — ' + (c.subject || 'Message'), ['Name: ' + (c.name || '—'), 'Email: ' + (c.email || '—'), 'Subject: ' + (c.subject || '—'), '', (c.message || '—')], 'contact', c);
-        this.setState({contacted:true}); },
+        const err = this.leadError(c);
+        if (err) { this.setState({ cfError: err }); return; }
+        this.sendCCI('CCI Website — ' + (c.subject || 'Message'), ['Name: ' + (c.name || '—'), 'Mobile phone: ' + (c.phone || '—'), 'Email: ' + (c.email || '—'), 'Subject: ' + (c.subject || '—'), '', (c.message || '—')], 'contact', c);
+        this.setState({contacted:true, cfError:''}); },
+      hasCfError: !!st.cfError, cfError: st.cfError,
+      hasTfError: !!st.tfError, tfError: st.tfError,
     };
   }
 }
@@ -1579,7 +1599,7 @@ class Component extends DCLogic {
 <!-- Netlify form definitions: the visible forms are drawn by the page script and post these names/fields. -->
 <form name="application" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="property"><input name="name"><input name="school"><input name="email"><input name="phone"><input name="movein"><input name="source"><textarea name="message"></textarea></form>
 <form name="tour" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="referredby"><input name="subject"><input name="property"><input name="name"><input name="email"><input name="phone"><input name="date"><input name="time"><textarea name="message"></textarea></form>
-<form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="name"><input name="email"><textarea name="message"></textarea></form>
+<form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="name"><input name="phone"><input name="email"><textarea name="message"></textarea></form>
 <script>
 (function(){
   document.addEventListener('click',function(e){
