@@ -683,7 +683,7 @@
           <!-- Static list: a template loop inside <select> rendered blank options. Keep in step with the properties list below. -->
           <option value="2253 Orchard">2253 Orchard</option>
           <option value="38th &amp; Baldwin">38th &amp; Baldwin</option>
-          <option value="45th &amp; St. Paul">45th &amp; St. Paul</option>
+          <option value="46th &amp; St. Paul">46th &amp; St. Paul</option>
           <option value="3905 Holdrege">3905 Holdrege</option>
           <option value="Not sure yet">Not sure yet, show me what's open</option>
         </select>
@@ -1085,7 +1085,7 @@ class Component extends DCLogic {
         { unit:'Unit 2', address:'2253 Orchard Street · Unit 2', status:'leased' },
       ] },
     { id:'baldwin', slug:'38th-baldwin', name:'38th & Baldwin', type:'5 duplexes', buildings:5, campusLabel:'UNL City + Wesleyan + East Campus',
-      photos:['/assets/photos/baldwin-row.jpg','/assets/photos/baldwin-porches.jpg'],
+      photos:['/assets/photos/baldwin-row.jpg','/assets/photos/baldwin-porches.jpg','/assets/photos/baldwin-driveway.jpg'],
       campuses:['City Campus','Wesleyan','East Campus'], beds:4, baths:3, sqft:2000, rent:2600, perPerson:650,
       status:'active', walkText:'10 min bike to Wesleyan',
       neighborhood:'Between City Campus & Nebraska Wesleyan',
@@ -1097,8 +1097,8 @@ class Component extends DCLogic {
         acc.push({ unit:a+' · Unit 2', address:a+' Baldwin Avenue · Unit 2', status:'leased' });
         return acc;
       }, []) },
-    { id:'stpaul', slug:'45th-st-paul', name:'45th & St. Paul', type:'Duplex', campusLabel:'UNL East Campus + Wesleyan',
-      photos:['/assets/photos/st-paul-front.jpg','/assets/photos/st-paul-sign.jpg'],
+    { id:'stpaul', slug:'46th-st-paul', oldSlugs:['45th-st-paul'], name:'46th & St. Paul', type:'Duplex', campusLabel:'UNL East Campus + Wesleyan',
+      photos:['/assets/photos/st-paul-front.jpg','/assets/photos/st-paul-sign.jpg','/assets/photos/st-paul-rear.jpg'],
       campuses:['East Campus','Wesleyan'], beds:4, baths:3, sqft:2000, rent:2600, perPerson:650,
       status:'active', walkText:'12 min walk to Wesleyan · 12 min walk to East Campus',
       neighborhood:'Quiet, residential East Campus',
@@ -1110,7 +1110,7 @@ class Component extends DCLogic {
         { unit:'Unit 2', address:'4542 Saint Paul Avenue · Unit 2', status:'leased' },
       ] },
     { id:'holdrege', slug:'3905-holdrege', name:'3905 Holdrege', type:'Single-family home', campusLabel:'UNL East Campus',
-      photos:['/assets/photos/holdrege-front.jpg'],
+      photos:['/assets/photos/holdrege-front.jpg','/assets/photos/holdrege-bar.jpg','/assets/photos/holdrege-living-room.jpg'],
       campuses:['East Campus'], beds:4, baths:2, sqft:2100, rent:2200, perPerson:550,
       status:'active', walkText:'3 min walk to East Campus',
       neighborhood:'East Campus corridor',
@@ -1120,8 +1120,8 @@ class Component extends DCLogic {
       units:[
         { unit:'Whole home', address:'3905 Holdrege Street', status:'leased' },
       ] },
-    { id:'sengpark', slug:'45th-francis', name:'45th & Francis', type:'8 units planned', campusLabel:'All campuses · Premium',
-      photos:['/assets/photos/seng-park-construction.jpg'],
+    { id:'sengpark', slug:'48th-francis', oldSlugs:['45th-francis'], name:'48th & Francis', type:'8 units planned', campusLabel:'All campuses · Premium',
+      photos:['/assets/photos/seng-park-street-sign.jpg','/assets/photos/seng-park-construction.jpg'],
       campuses:['East Campus','City Campus'], beds:4, baths:3, sqft:2000, rent:0, perPerson:0,
       status:'comingsoon', walkText:'Across from Seng Park',
       neighborhood:'Across from Seng Park',
@@ -1214,7 +1214,7 @@ class Component extends DCLogic {
     const slug = path.replace(/^\//, '').toLowerCase();
     if (slug === 'refer') { this.go('refer'); return; }
     if (slug) {
-      const p = this.properties.find(x => x.slug === slug);
+      const p = this.properties.find(x => x.slug === slug || (x.oldSlugs || []).includes(slug));
       if (p) this.open(p.id);
     }
   }
