@@ -241,6 +241,7 @@
         <div style="background:#fff;border:1px solid #E7DECF;border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px rgba(27,58,83,0.12)" onClick="{{ p.onOpen }}">
           <div style="position:relative">
             <image-slot id="{{ p.slotId }}" src="{{ p.photo1 }}" style="width:100%;height:200px;display:block" shape="rect" placeholder="Photos coming soon"></image-slot>
+            <a href="{{ p.mapUrl }}" target="_blank" rel="noopener" aria-label="Map of {{ p.name }}" title="See it on a map" onClick="{{ p.onMapClick }}" style="position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:5px;background:#fff;color:#123A66;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.18);text-decoration:none" style-hover="background:#123A66;color:#fff">📍 Map</a>
             <div style="position:absolute;left:14px;top:14px;background:#fff;color:#123A66;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.1)">{{ p.walkText }}</div>
             <div style="position:absolute;right:14px;top:14px;background:{{ p.availBg }};color:{{ p.availColor }};font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px">{{ p.availLabel }}</div>
           </div>
@@ -261,6 +262,7 @@
       <div style="margin-top:24px;background:#F4EDE1;border:1.5px dashed #D8C9AC;border-radius:20px;overflow:hidden;display:flex;flex-wrap:wrap;cursor:pointer" style-hover="box-shadow:0 18px 40px rgba(27,58,83,0.12)" onClick="{{ p.onOpen }}">
         <div style="position:relative;flex:1 1 320px;min-height:220px;background:repeating-linear-gradient(45deg,#EFE6D5,#EFE6D5 12px,#F4EDE1 12px,#F4EDE1 24px)">
           <image-slot id="cci-home-soon-{{ p.id }}" src="{{ p.photo1 }}" style="width:100%;height:100%;min-height:220px;display:block" shape="rect" placeholder="Construction photos coming soon"></image-slot>
+          <a href="{{ p.mapUrl }}" target="_blank" rel="noopener" aria-label="Map of {{ p.name }}" title="See it on a map" onClick="{{ p.onMapClick }}" style="position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:5px;background:#fff;color:#123A66;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.18);text-decoration:none" style-hover="background:#123A66;color:#fff">📍 Map</a>
           <span style="position:absolute;left:14px;top:14px;background:#123A66;color:#E8B21E;font-size:12px;font-weight:800;letter-spacing:1px;padding:7px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.18)">COMING SOON · UNDER CONSTRUCTION</span>
         </div>
         <div style="flex:1 1 320px;padding:28px 30px;display:flex;flex-direction:column;justify-content:center">
@@ -268,7 +270,7 @@
           <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px;color:#123A66;margin:0 0 8px;letter-spacing:-0.5px">{{ p.name }}</h3>
           <div style="font-size:15px;color:#6E6E66;margin-bottom:4px">{{ p.walkText }} · {{ p.type }}</div>
           <div style="font-size:15px;color:#6E6E66;margin-bottom:16px">{{ p.spec }}</div>
-          <span style="font-size:14px;font-weight:700;color:#C99A2E">See the photos →</span>
+          <span style="font-size:14px;font-weight:700;color:#C99A2E">View units →</span>
         </div>
       </div>
     </sc-for>
@@ -419,6 +421,7 @@
       <div style="background:#fff;border:1px solid #E7DECF;border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px rgba(27,58,83,0.12)" onClick="{{ p.onOpen }}">
         <div style="position:relative">
           <image-slot id="{{ p.slotId }}" src="{{ p.photo1 }}" style="width:100%;height:200px;display:block" shape="rect" placeholder="Photos coming soon"></image-slot>
+            <a href="{{ p.mapUrl }}" target="_blank" rel="noopener" aria-label="Map of {{ p.name }}" title="See it on a map" onClick="{{ p.onMapClick }}" style="position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:5px;background:#fff;color:#123A66;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.18);text-decoration:none" style-hover="background:#123A66;color:#fff">📍 Map</a>
           <div style="position:absolute;left:14px;top:14px;background:#fff;color:#123A66;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.1)">{{ p.walkText }}</div>
           <div style="position:absolute;right:14px;top:14px;background:{{ p.availBg }};color:{{ p.availColor }};font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px">{{ p.availLabel }}</div>
         </div>
@@ -440,6 +443,7 @@
       <div style="background:#F4EDE1;border:1.5px dashed #D8C9AC;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px rgba(27,58,83,0.12)" onClick="{{ p.onOpen }}">
         <div style="position:relative;height:200px;background:repeating-linear-gradient(45deg,#EFE6D5,#EFE6D5 12px,#F4EDE1 12px,#F4EDE1 24px)">
           <image-slot id="cci-soon-{{ p.id }}" src="{{ p.photo1 }}" style="width:100%;height:200px;display:block" shape="rect" placeholder="Construction photos coming soon"></image-slot>
+          <a href="{{ p.mapUrl }}" target="_blank" rel="noopener" aria-label="Map of {{ p.name }}" title="See it on a map" onClick="{{ p.onMapClick }}" style="position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:5px;background:#fff;color:#123A66;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.18);text-decoration:none" style-hover="background:#123A66;color:#fff">📍 Map</a>
           <span style="position:absolute;left:14px;top:14px;background:#123A66;color:#E8B21E;font-size:12px;font-weight:800;letter-spacing:1px;padding:7px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.18)">COMING SOON · UNDER CONSTRUCTION</span>
         </div>
         <div style="padding:18px 20px 20px">
@@ -447,7 +451,7 @@
           <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:21px;color:#123A66;margin:0 0 6px;letter-spacing:-0.3px">{{ p.name }}</h3>
           <div style="font-size:14px;color:#7A7A72;margin-bottom:3px">{{ p.walkText }} · {{ p.type }}</div>
           <div style="font-size:14px;color:#7A7A72;margin-bottom:12px">{{ p.spec }}</div>
-          <span style="font-size:13.5px;font-weight:700;color:#C99A2E">See the photos →</span>
+          <span style="font-size:13.5px;font-weight:700;color:#C99A2E">View units →</span>
         </div>
       </div>
     </sc-for>
@@ -474,7 +478,10 @@
       <div style="font-size:15px;color:#7A7A72;margin-top:6px">{{ sel.subline }}</div>
       <div style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:{{ sel.availBg }};color:{{ sel.availColor }};font-size:13px;font-weight:800;padding:7px 15px;border-radius:999px">{{ sel.availLabel }} · {{ sel.typeUnitText }}</div>
     </div>
-    <button style="background:#fff;border:1.5px solid #E7DECF;color:#123A66;border-radius:999px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px" style-hover="border-color:#123A66" onClick="{{ onToggleShare }}">🔗 Share</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="{{ sel.mapUrl }}" target="_blank" rel="noopener" aria-label="Map of {{ sel.name }}" style="background:#fff;border:1.5px solid #E7DECF;color:#123A66;border-radius:999px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;text-decoration:none" style-hover="border-color:#123A66">📍 Map</a>
+      <button style="background:#fff;border:1.5px solid #E7DECF;color:#123A66;border-radius:999px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px" style-hover="border-color:#123A66" onClick="{{ onToggleShare }}">🔗 Share</button>
+    </div>
   </div>
 
   <!-- share popover -->
@@ -509,12 +516,12 @@
   </sc-if>
 
   <!-- units roster -->
-  <sc-if value="{{ sel.notSoon }}" hint-placeholder-val="{{ true }}">
+  <sc-if value="{{ sel.hasUnits }}" hint-placeholder-val="{{ true }}">
   <div class="m-units" style="background:#fff;border:1px solid #E7DECF;border-radius:20px;padding:24px 26px;margin-bottom:28px">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px">
       <div>
-        <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;color:#123A66;margin:0 0 4px">Units in this building</h3>
-        <p style="font-size:14px;color:#7A7A72;margin:0">{{ sel.typeUnitText }} · every unit is {{ sel.spec }}. Same floor plan, same finishes — pick the unit, we handle the rest.</p>
+        <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;color:#123A66;margin:0 0 4px">{{ sel.rosterTitle }}</h3>
+        <p style="font-size:14px;color:#7A7A72;margin:0">{{ sel.rosterNote }}</p>
       </div>
       <div style="background:{{ sel.availBg }};color:{{ sel.availColor }};font-size:13px;font-weight:800;padding:7px 15px;border-radius:999px;white-space:nowrap;flex:none">{{ sel.availLabel }}</div>
     </div>
@@ -541,7 +548,7 @@
         <div style="background:#F4EDE1;border:1.5px dashed #D8C9AC;border-radius:18px;padding:24px 26px">
           <div style="display:inline-block;background:#123A66;color:#E8B21E;font-size:12px;font-weight:800;letter-spacing:1px;padding:6px 13px;border-radius:999px;margin-bottom:12px">COMING SOON · UNDER CONSTRUCTION</div>
           <h4 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;color:#123A66;margin:0 0 8px">Our newest homes, coming 2027</h4>
-          <p style="font-size:15.5px;line-height:1.65;color:#5C5C56;margin:0">{{ sel.type }} · {{ sel.spec }} each. Unit addresses and leasing details will go up here as the homes are finished. Join the waitlist to hear first.</p>
+          <p style="font-size:15.5px;line-height:1.65;color:#5C5C56;margin:0">{{ sel.type }} · {{ sel.spec }} each. Leasing details will go up here as the homes are finished. Join the waitlist to hear first.</p>
         </div>
       </sc-if>
       <sc-if value="{{ sel.notSoon }}" hint-placeholder-val="{{ true }}">
@@ -1161,7 +1168,12 @@ class Component extends DCLogic {
       campuses:['East Campus','City Campus'], beds:4, baths:3, sqft:2000, rent:0, perPerson:0,
       status:'comingsoon', walkText:'Across from Seng Park',
       neighborhood:'Across from Seng Park',
-      blurb:'', amenities:[], proximity:[], units:[] },
+      blurb:'', amenities:[], proximity:[],
+      units:['4819','4829','4839','4849'].reduce((acc,a)=>{
+        acc.push({ unit:a+' · Unit 1', address:a+' Francis Street · Unit 1', status:'comingsoon' });
+        acc.push({ unit:a+' · Unit 2', address:a+' Francis Street · Unit 2', status:'comingsoon' });
+        return acc;
+      }, []) },
   ];
 
   faqs = [
@@ -1188,10 +1200,17 @@ class Component extends DCLogic {
         items:[ {label:'The Railyard', q:'The Railyard Lincoln NE'}, {label:'Restaurants & patios', q:'restaurants Haymarket Lincoln NE'}, {label:'Breweries', q:'breweries Haymarket Lincoln NE'}, {label:'Memorial Stadium', q:'Memorial Stadium Lincoln NE'} ] },
       { name:'Parks & green space', slotId:'cci-hood-parks', photo:'/assets/photos/seng-park-sign.jpg', icon:'🌳', mapQ:'parks near East Campus Lincoln NE',
         blurb:'Trails and open space close to home for a run, a walk, or a study break outside between classes — including Seng Park right by our newest home.',
-        items:[ {label:'Seng Park', q:'Seng Park Lincoln NE'}, {label:'Billy Wolff Trail', q:'Billy Wolff Trail Lincoln NE'}, {label:'Antelope Park', q:'Antelope Park Lincoln NE'} ] },
+        items:[ {label:'Seng Park', q:'Seng Park Lincoln NE'}, {label:'Mopac Trail', url:'https://gptn.org/the_trails/mopac_trail_west.html'}, {label:'Antelope Park', q:'Antelope Park Lincoln NE'} ] },
     ],
   };
   mapHref(q){ return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
+  // Property map button: Google Maps centred on the home (centre of its buildings), zoom 14 = about a 1 mile radius on a phone.
+  propMapUrl(p){
+    const raw = this.coords[p.id]; if (!raw) return this.mapHref(p.name + ' Lincoln NE');
+    const pts = Array.isArray(raw[0]) ? raw : [raw];
+    const lat = pts.reduce((a,q)=>a+q[0],0)/pts.length, lng = pts.reduce((a,q)=>a+q[1],0)/pts.length;
+    return 'https://www.google.com/maps?q=' + lat.toFixed(5) + ',' + lng.toFixed(5) + '&z=14';
+  }
 
   socialPosts = [
     { slotId:'cci-social-1', platform:'Instagram', tag:'📸', handle:'Reel', caption:'Move-in day at 38th & Baldwin 🎉', likes:'214' },
@@ -1261,7 +1280,7 @@ class Component extends DCLogic {
     baldwin:  [ [40.83839, -96.66648, '3804 Baldwin Avenue'], [40.83839, -96.66642, '3810 Baldwin Avenue'], [40.83839, -96.66634, '3818 Baldwin Avenue'], [40.83850, -96.66592, '3826 Baldwin Avenue'], [40.83850, -96.66574, '3834 Baldwin Avenue'] ], // one pin per duplex (geocoded)
     stpaul:   [40.83949, -96.65647], // 4542 Saint Paul Avenue
     holdrege: [40.82781, -96.66426], // 3905 Holdrege St
-    sengpark: [40.83260, -96.65186], // Seng Park at University Place
+    sengpark: [40.83110, -96.65300], // 4819-4849 Francis St, across from Seng Park
   };
 
   componentDidMount() {
@@ -1429,6 +1448,7 @@ class Component extends DCLogic {
       available: { label:'Available now', bg:'#E7F4EC', color:'#1E7A45' },
       upcoming:  { label:'Leasing soon',  bg:'#FDF3E0', color:'#A6802C' },
       leased:    { label:'Leased',        bg:'#EFEAE0', color:'#8A8A82' },
+      comingsoon:{ label:'Coming 2027',   bg:'#EAF0F4', color:'#5C7794' },
     };
     const decorate = (p) => {
       const units = this.unitsWithListings(p);
@@ -1456,6 +1476,11 @@ class Component extends DCLogic {
         perPersonText: p.perPerson ? '~' + fmt(p.perPerson) + '/person' : 'TBD',
         isGroup: p.beds >= 4,
         isSoon: p.status === 'comingsoon', notSoon: p.status !== 'comingsoon',
+        hasUnits: unitCount > 0,
+        rosterTitle: p.status === 'comingsoon' ? 'Units coming 2027' : 'Units in this building',
+        rosterNote: p.status === 'comingsoon'
+          ? p.type + ' · every unit is ' + p.beds + ' Bed · ' + p.baths + ' Bath · ' + p.sqft.toLocaleString('en-US') + ' sq ft. Join the waitlist for the one you want.'
+          : p.type + ' · ' + unitWord(unitCount) + ' · every unit is ' + p.beds + ' Bed · ' + p.baths + ' Bath · ' + p.sqft.toLocaleString('en-US') + ' sq ft. Same floor plan, same finishes — pick the unit, we handle the rest.',
         twoPhotos: (p.photos || []).length === 2, notTwoPhotos: (p.photos || []).length !== 2,
         subline: (p.neighborhood && p.neighborhood !== p.walkText) ? p.walkText + ' · ' + p.neighborhood : p.walkText,
         availLabel, availBg, availColor, availCount, upcomingCount,
@@ -1464,13 +1489,15 @@ class Component extends DCLogic {
         openListingLabel: (() => { const ls = units.filter(x => x.listingUrl); return ls.length > 1 ? 'See the ' + ls.length + ' open units ↓' : (ls.length ? 'See ' + ls[0].address.replace(' Avenue', '').replace(' · Unit ', ' #') + ' →' : ''); })(),
         onOpenListing: () => { const ls = units.filter(x => x.listingUrl); if (ls.length > 1) { const el = typeof document !== 'undefined' && document.querySelector('.m-units'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); } else if (ls.length) this.openListing(ls[0].listingUrl); },
         onOpen: () => this.open(p.id),
+        mapUrl: this.propMapUrl(p),
+        onMapClick: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
         unitRows: [...units].sort((a, b) => (a.status === 'available' ? 0 : 1) - (b.status === 'available' ? 0 : 1)).map((u, i) => {
           const m = statusMeta[u.status] || statusMeta.leased;
           return {
             ...u, idx: i,
             statusLabel: (u.status === 'available' && u.availDate) ? 'Available ' + u.availDate : m.label,
             pillStyle: 'background:' + m.bg + ';color:' + m.color + ';font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap;flex:none',
-            actionLabel: u.listingUrl ? 'See listing →' : (u.status === 'available' ? 'Apply →' : 'Notify me'),
+            actionLabel: u.listingUrl ? 'See listing →' : (u.status === 'available' ? 'Apply →' : (u.status === 'comingsoon' ? 'Join waitlist' : 'Notify me')),
             onAction: () => (u.listingUrl ? this.openListing(u.listingUrl) : (u.status === 'available' ? this.applyFor(p.name, u.unit) : this.waitlistFor(p.name, u.unit))),
           };
         }),
@@ -1530,7 +1557,7 @@ class Component extends DCLogic {
       hoodAreas: this.hood.areas.map(a => ({
         ...a,
         mapUrl: this.mapHref(a.mapQ),
-        items: a.items.map(it => ({ label: it.label, url: this.mapHref(it.q) })),
+        items: a.items.map(it => ({ label: it.label, url: it.url || this.mapHref(it.q) })),
       })),
       faqRows: this.faqs.map((f, i) => ({
         ...f, idx:i, isOpen: st.faqOpen === i,
