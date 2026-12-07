@@ -31,7 +31,7 @@ Separate several reviews with commas. Delete them all (leave `[]`) to hide the s
 
 - Contact page and "Join the waitlist" send the Netlify form `contact`.
 - "Submit a review" opens the review form, which also has its own link: **ccirents.com/review** (paste it into texts and emails).
-  It asks first + last name, mobile phone, email, optional property, how the name should show (Grace S. / Grace / G.S.),
+  It asks first + last name, mobile phone, email, optional property and last year lived there, how the name should show (James S. / James / J.S.),
   and the review, capped at 40 words (`REVIEW_WORDS` in index.html) with a live counter and a preview of the card.
   It sends the Netlify form `contact` with subject "Tenant review — <name>"; the message ends with a line ready to paste into `reviews.json`.
   Nothing is posted automatically.

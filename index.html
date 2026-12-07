@@ -800,22 +800,25 @@
   <sc-if value="{{ notReviewed }}" hint-placeholder-val="{{ true }}">
     <div style="background:#fff;border:1px solid #E7DECF;border-radius:22px;padding:28px;box-shadow:0 10px 34px rgba(27,58,83,0.06)">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
-        <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">First name</label><input sc-camel-auto-complete="given-name" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Grace" value="{{ rv.first }}" onChange="{{ onRvFirst }}"></div>
+        <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">First name</label><input sc-camel-auto-complete="given-name" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="James" value="{{ rv.first }}" onChange="{{ onRvFirst }}"></div>
         <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Last name <span style="font-weight:500;color:#8A8A82">(never shown in full)</span></label><input sc-camel-auto-complete="family-name" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Smith" value="{{ rv.last }}" onChange="{{ onRvLast }}"></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
         <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ rv.phone }}" onChange="{{ onRvPhone }}"></div>
         <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Email</label><input type="email" sc-camel-auto-complete="email" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="you@email.com" value="{{ rv.email }}" onChange="{{ onRvEmail }}"></div>
       </div>
-      <label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Where did you live? <span style="font-weight:500;color:#8A8A82">(optional)</span></label>
-      <select style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66;font-weight:600;cursor:pointer;margin-bottom:18px" value="{{ rv.property }}" onChange="{{ onRvProperty }}">
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px">
+      <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Where did you live? <span style="font-weight:500;color:#8A8A82">(optional)</span></label>
+      <select style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66;font-weight:600;cursor:pointer" value="{{ rv.property }}" onChange="{{ onRvProperty }}">
         <option value="">Pick a property…</option>
         <!-- Static list: a template loop inside <select> rendered blank options. Keep in step with the properties list below. -->
         <option value="2253 Orchard">2253 Orchard</option>
         <option value="38th &amp; Baldwin">38th &amp; Baldwin</option>
         <option value="46th &amp; St. Paul">46th &amp; St. Paul</option>
         <option value="3905 Holdrege">3905 Holdrege</option>
-      </select>
+      </select></div>
+      <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Last year you lived here <span style="font-weight:500;color:#8A8A82">(optional)</span></label><input sc-camel-input-mode="numeric" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="2025" value="{{ rv.year }}" onChange="{{ onRvYear }}"></div>
+      </div>
       <label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">How should your name show on the site?</label>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px">
         <button type="button" style="{{ rvShowInitialStyle }}" onClick="{{ onRvShowInitial }}">{{ rvShowInitialLabel }}</button>
@@ -834,7 +837,7 @@
             <p style="font-size:15.5px;line-height:1.6;color:#3A3A36;margin:0 0 18px">{{ rvPreviewQuote }}</p>
             <div style="display:flex;align-items:center;gap:12px">
               <div style="width:42px;height:42px;border-radius:50%;background:#123A66;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px">{{ rvPreviewInitials }}</div>
-              <div><div style="font-weight:700;font-size:14.5px;color:#123A66">{{ rvDisplayName }}</div><div style="font-size:13px;color:#8A8A82">{{ rv.property }}</div></div>
+              <div><div style="font-weight:700;font-size:14.5px;color:#123A66">{{ rvDisplayName }}</div><div style="font-size:13px;color:#8A8A82">{{ rvRole }}</div></div>
             </div>
           </div>
         </div>
@@ -1101,7 +1104,7 @@ class Component extends DCLogic {
     faqOpen: 0,
     af: { property:'', name:'', school:'', email:'', phone:'', movein:'', source:'', message:'' },
     cf: { name:'', phone:'', email:'', subject:'', message:'' },
-    rv: { first:'', last:'', phone:'', email:'', property:'', show:'initial', review:'', ok:false },
+    rv: { first:'', last:'', phone:'', email:'', property:'', year:'', show:'initial', review:'', ok:false },
     rvError: '',
     reviewed: false,
     cfError: '',
@@ -1454,11 +1457,13 @@ class Component extends DCLogic {
   };
   rvDisplay = (rv, show) => {
     const { first, li } = this.rvNameParts(rv);
-    const f = first || 'Grace', l = li || 'S';
+    const f = first || 'James', l = li || 'S';
     if (show === 'first') return f;
     if (show === 'initials') return f.charAt(0) + '.' + l + '.';
     return f + ' ' + l + '.';
   };
+  // Line under the name on the card, e.g. "2253 Orchard · through 2025".
+  rvRole = (rv) => { const y = /^\d{4}$/.test(rv.year || '') ? rv.year : ''; return [rv.property, y ? 'through ' + y : ''].filter(Boolean).join(' \u00b7 ') || (y ? 'Resident through ' + y : ''); };
   rvPill = (active) => 'border:1.5px solid ' + (active ? '#123A66' : '#E7DECF') + ';background:' + (active ? '#123A66' : '#FBF6EE') + ';color:' + (active ? '#fff' : '#123A66') + ';font-size:14.5px;font-weight:700;padding:10px 18px;border-radius:999px;cursor:pointer';
   submitReview = () => {
     const rv = this.state.rv;
@@ -1467,6 +1472,7 @@ class Component extends DCLogic {
     const err = !first ? 'Please add your first name.'
       : !li ? 'Please add your last name (only the initial is ever shown).'
       : this.leadError({ name: full, phone: rv.phone, email: rv.email })
+      || (rv.year && !(/^\d{4}$/.test(rv.year) && +rv.year >= 2000 && +rv.year <= new Date().getFullYear() + 1) ? 'Please enter the last year you lived here as 4 digits, like 2025.' : '')
       || (this.countWords(rv.review) < 3 ? 'Please write a few words about living here.' : '')
       || (!rv.ok ? 'Please tick the box so we can post your review.' : '');
     if (err) { this.setState({ rvError: err }); return; }
@@ -1474,12 +1480,14 @@ class Component extends DCLogic {
     const quote = String(rv.review).trim().replace(/\s+/g, ' ');
     const words = this.countWords(quote);
     const entry = { quote, name: display };
-    if (rv.property) entry.role = rv.property;
+    const role = this.rvRole(rv);
+    if (role) entry.role = role;
     const body = [
       'TENANT REVIEW from ccirents.com/review', '',
       'Show name as: ' + display,
       'Full name: ' + full,
       'Lived at: ' + (rv.property || 'not given'),
+      'Last year lived there: ' + (rv.year || 'not given'),
       'OK to post on ccirents.com: Yes', '',
       'Review (' + words + ' of ' + this.REVIEW_WORDS + ' words):', quote, '',
       'Ready to paste into reviews.json:', JSON.stringify(entry),
@@ -1681,6 +1689,8 @@ class Component extends DCLogic {
       rv: st.rv, reviewed: st.reviewed, notReviewed: !st.reviewed, rvCap: String(this.REVIEW_WORDS),
       rvThanksName: this.rvNameParts(st.rv).first || 'friend',
       onRvFirst:this.bindRv('first'), onRvLast:this.bindRv('last'), onRvPhone:this.bindRv('phone'), onRvEmail:this.bindRv('email'), onRvProperty:this.bindRv('property'),
+      onRvYear:(e)=>{ const v = String(e.target.value || '').replace(/\D/g, '').slice(0, 4); this.setState(s => ({ rv:{ ...s.rv, year: v } })); },
+      rvRole: this.rvRole(st.rv),
       onRvReview:(e)=>{ const v = this.capWords(e.target.value); this.setState(s => ({ rv:{ ...s.rv, review: v } })); },
       onRvShowInitial:()=>this.setState(s => ({ rv:{ ...s.rv, show:'initial' } })),
       onRvShowFirst:()=>this.setState(s => ({ rv:{ ...s.rv, show:'first' } })),
