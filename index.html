@@ -1209,7 +1209,8 @@ class Component extends DCLogic {
     const raw = this.coords[p.id]; if (!raw) return this.mapHref(p.name + ' Lincoln NE');
     const pts = Array.isArray(raw[0]) ? raw : [raw];
     const lat = pts.reduce((a,q)=>a+q[0],0)/pts.length, lng = pts.reduce((a,q)=>a+q[1],0)/pts.length;
-    return 'https://www.google.com/maps?q=' + lat.toFixed(5) + ',' + lng.toFixed(5) + '&z=14';
+    const ll = lat.toFixed(5) + ',' + lng.toFixed(5);
+    return 'https://www.google.com/maps/place/' + ll + '/@' + ll + ',14z';
   }
 
   socialPosts = [
