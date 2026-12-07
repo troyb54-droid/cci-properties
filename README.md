@@ -29,7 +29,12 @@ Separate several reviews with commas. Delete them all (leave `[]`) to hide the s
 
 ## Forms
 
-- Contact page, "Join the waitlist" and "Submit a review" all send the Netlify form `contact`.
+- Contact page and "Join the waitlist" send the Netlify form `contact`.
+- "Submit a review" opens the review form, which also has its own link: **ccirents.com/review** (paste it into texts and emails).
+  It asks first + last name, mobile phone, email, optional property, how the name should show (Grace S. / Grace / G.S.),
+  and the review, capped at 40 words (`REVIEW_WORDS` in index.html) with a live counter and a preview of the card.
+  It sends the Netlify form `contact` with subject "Tenant review — <name>"; the message ends with a line ready to paste into `reviews.json`.
+  Nothing is posted automatically.
 - Every form asks for name, mobile phone (type=tel, "we text") and email, all required, plus a message box. Phone arrives as the `phone` field.
 - "Schedule a tour" sends the Netlify form `tour` (includes the referrer's name when the visitor came from a /r/ link).
 - "Apply" opens the Buildium applicant center; Buildium handles those (the `application` Netlify form is no longer used).
