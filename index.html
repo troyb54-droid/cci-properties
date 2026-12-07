@@ -707,8 +707,21 @@
           <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#123A66;color:#E8B21E;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">2</span><span style="font-size:15.5px;line-height:1.5;color:#3C3C36">We review it and send updates by email.</span></div>
           <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#123A66;color:#E8B21E;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">3</span><span style="font-size:15.5px;line-height:1.5;color:#3C3C36">Once approved, you sign your lease and pay rent in the same account.</span></div>
         </div>
+        <sc-if value="{{ needsRefInfo }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:14.5px;line-height:1.5;color:#3C3C36;margin-bottom:14px">First, tell us who you are so we can credit {{ referrerName }} when your group signs.</div>
+          <div style="display:grid;gap:14px;margin-bottom:16px">
+            <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Full name</label><input sc-camel-auto-complete="name" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Jordan Reyes" value="{{ rf.name }}" onChange="{{ onRfName }}"></div>
+            <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ rf.phone }}" onChange="{{ onRfPhone }}"></div>
+            <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Email</label><input type="email" sc-camel-auto-complete="email" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="you@huskers.unl.edu" value="{{ rf.email }}" onChange="{{ onRfEmail }}"></div>
+          </div>
+          <sc-if value="{{ hasRfError }}" hint-placeholder-val="{{ false }}"><div style="background:#FBE9E7;border:1px solid #E8B4AC;color:#9A2F22;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;margin-bottom:12px">{{ rfError }}</div></sc-if>
+          <button style="width:100%;background:#E8B21E;color:#0A2240;border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#C99A2E" onClick="{{ submitReferral }}">Continue to my application →</button>
+          <div style="text-align:center;font-size:12.5px;color:#9A9A92;margin-top:12px">Goes to ccimail2002@gmail.com, then opens our secure Buildium applicant center</div>
+        </sc-if>
+        <sc-if value="{{ noRefInfoNeeded }}" hint-placeholder-val="{{ true }}">
         <a href="https://cci2002.managebuilding.com/Resident/rental-application/new" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;width:100%;box-sizing:border-box;background:#E8B21E;color:#0A2240;border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#C99A2E">Start my application →</a>
         <div style="text-align:center;font-size:12.5px;color:#9A9A92;margin-top:12px">Opens our secure Buildium applicant center</div>
+        </sc-if>
       </div>
       </sc-if>
       <sc-if value="{{ modeTour }}" hint-placeholder-val="{{ false }}">
@@ -1047,6 +1060,9 @@ class Component extends DCLogic {
     tf: { property:'', name:'', email:'', phone:'', date:'', time:'', message:'' },
     applyMode: 'apply',
     referrer: '',
+    rf: { name:'', phone:'', email:'' },
+    rfError: '',
+    refSent: '',
     copied: '',
     reviews: [],
     submittedMode: 'apply',
@@ -1258,14 +1274,14 @@ class Component extends DCLogic {
       if (slug) {
         const name = this.nameFromSlug(slug);
         try { localStorage.setItem('cciReferrer', JSON.stringify({ name, slug, at: Date.now() })); } catch (e) {}
-        this.setState({ referrer: name });
+        this.setState({ referrer: name, refSent: this.refSentFor(name) });
       }
       try { window.history.replaceState(null, '', '/'); } catch (e) {}
       return;
     }
     try {
       const saved = JSON.parse(localStorage.getItem('cciReferrer') || 'null');
-      if (saved && saved.name && Date.now() - saved.at < 1000 * 60 * 60 * 24 * 90) this.setState({ referrer: saved.name });
+      if (saved && saved.name && Date.now() - saved.at < 1000 * 60 * 60 * 24 * 90) this.setState({ referrer: saved.name, refSent: this.refSentFor(saved.name) });
     } catch (e) {}
     const slug = path.replace(/^\//, '').toLowerCase();
     if (slug === 'refer') { this.go('refer'); return; }
@@ -1386,6 +1402,8 @@ class Component extends DCLogic {
   bindAf = (k) => (e) => this.setState(s => ({ af:{ ...s.af, [k]: e.target.value } }));
   bindCf = (k) => (e) => this.setState(s => ({ cf:{ ...s.cf, [k]: e.target.value } }));
   bindTf = (k) => (e) => this.setState(s => ({ tf:{ ...s.tf, [k]: e.target.value } }));
+  bindRf = (k) => (e) => this.setState(s => ({ rf:{ ...s.rf, [k]: e.target.value } }));
+  refSentFor(name) { try { return localStorage.getItem('cciRefSent') === name ? name : ''; } catch (e) { return ''; } }
 
   segStyle(active){ return 'border:none;background:' + (active ? '#123A66' : 'transparent') + ';color:' + (active ? '#fff' : '#123A66') + ';font-size:13.5px;font-weight:700;padding:9px 18px;border-radius:999px;cursor:pointer;white-space:nowrap'; }
 
@@ -1423,6 +1441,24 @@ class Component extends DCLogic {
       'Message:', (a.message || '—'),
     ], 'application', a);
     this.setState({ applied:true, submittedMode:'apply' });
+  };
+  // Referred visitors: email CCI their name, cell and email with the referrer, then open Buildium.
+  // The referral tag doesn't carry into Buildium, so this email is how CCI matches the application.
+  doReferral = () => {
+    const r = this.state.rf, ref = this.state.referrer || '';
+    const err = this.leadError(r);
+    if (err) { this.setState({ rfError: err }); return; }
+    const subject = 'Referral from ' + ref + ': ' + r.name.trim() + ', ' + r.phone.trim() + ', ' + r.email.trim();
+    this.sendCCI(subject, [
+      'Referred visitor heading to the Buildium application', '',
+      'Referred by: ' + ref,
+      'Name: ' + r.name.trim(),
+      'Mobile phone: ' + r.phone.trim(),
+      'Email: ' + r.email.trim(),
+    ], 'referral', { referrer: ref, name: r.name.trim(), phone: r.phone.trim(), email: r.email.trim() });
+    try { localStorage.setItem('cciRefSent', ref); } catch (e) {}
+    this.setState({ refSent: ref, rfError: '' });
+    if (typeof window !== 'undefined') { try { window.open('https://cci2002.managebuilding.com/Resident/rental-application/new', '_blank', 'noopener'); } catch (e) {} }
   };
   doTour = () => {
     const t = this.state.tf;
@@ -1619,6 +1655,10 @@ class Component extends DCLogic {
         this.setState({contacted:true, cfError:''}); },
       hasCfError: !!st.cfError, cfError: st.cfError,
       hasTfError: !!st.tfError, tfError: st.tfError,
+      needsRefInfo: !!st.referrer && st.refSent !== st.referrer,
+      noRefInfoNeeded: !(!!st.referrer && st.refSent !== st.referrer),
+      rf: st.rf, onRfName: this.bindRf('name'), onRfPhone: this.bindRf('phone'), onRfEmail: this.bindRf('email'),
+      hasRfError: !!st.rfError, rfError: st.rfError, submitReferral: this.doReferral,
     };
   }
 }
@@ -1627,6 +1667,7 @@ class Component extends DCLogic {
 <!-- Netlify form definitions: the visible forms are drawn by the page script and post these names/fields. -->
 <form name="application" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="property"><input name="name"><input name="school"><input name="email"><input name="phone"><input name="movein"><input name="source"><textarea name="message"></textarea></form>
 <form name="tour" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="referredby"><input name="subject"><input name="property"><input name="name"><input name="email"><input name="phone"><input name="date"><input name="time"><textarea name="message"></textarea></form>
+<form name="referral" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="referrer"><input name="name"><input name="phone"><input name="email"></form>
 <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="name"><input name="phone"><input name="email"><textarea name="message"></textarea></form>
 <script>
 (function(){
