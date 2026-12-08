@@ -719,7 +719,7 @@
           <div style="text-align:center;font-size:12.5px;color:#9A9A92;margin-top:12px">Goes to ccimail2002@gmail.com, then opens our secure Buildium applicant center</div>
         </sc-if>
         <sc-if value="{{ noRefInfoNeeded }}" hint-placeholder-val="{{ true }}">
-        <a href="https://cci2002.managebuilding.com/Resident/rental-application/new" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;width:100%;box-sizing:border-box;background:#E8B21E;color:#0A2240;border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#C99A2E">Start my application →</a>
+        <a href="{{ applyHref }}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;width:100%;box-sizing:border-box;background:#E8B21E;color:#0A2240;border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#C99A2E">Start my application →</a>
         <div style="text-align:center;font-size:12.5px;color:#9A9A92;margin-top:12px">Opens our secure Buildium applicant center</div>
         </sc-if>
       </div>
@@ -1135,6 +1135,7 @@ class Component extends DCLogic {
     rf: { name:'', phone:'', email:'' },
     rfError: '',
     refSent: '',
+    pendingUrl: '',
     copied: '',
     reviews: [],
     submittedMode: 'apply',
@@ -1197,7 +1198,15 @@ class Component extends DCLogic {
     if (new Date(y, m - 1, d) <= new Date()) return 'now';
     return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + d + ', ' + y;
   };
-  openListing = (url) => { if (typeof window !== 'undefined') window.open(url, '_blank', 'noopener'); };
+  openListing = (url, propName, unitLabel) => {
+    const st = this.state;
+    if (st.referrer && st.refSent !== st.referrer) {
+      this.setState(s => ({ screen:'apply', applyMode:'apply', shareOpen:false, pendingUrl: url, af:{ ...s.af, property: (propName || '') + (unitLabel ? ' — ' + unitLabel : '') } }));
+      if (typeof window !== 'undefined') window.scrollTo(0,0);
+      return;
+    }
+    if (typeof window !== 'undefined') window.open(url, '_blank', 'noopener');
+  };
 
   // ===== Portfolio model: each BUILDING (overarching address) contains UNITS =====
   // Unit status: 'available' | 'upcoming' | 'leased'. Set a unit to 'available'
@@ -1454,9 +1463,9 @@ class Component extends DCLogic {
     setTimeout(() => map.invalidateSize(), 80);
   }
 
-  go = (screen) => { this.setState({ screen, shareOpen:false }); if (typeof window!=='undefined') window.scrollTo(0,0); };
+  go = (screen) => { this.setState({ screen, shareOpen:false, pendingUrl:'' }); if (typeof window!=='undefined') window.scrollTo(0,0); };
   open = (id) => { this.setState({ screen:'detail', propertyId:id, tab:'overview', shareOpen:false }); if (typeof window!=='undefined') window.scrollTo(0,0); };
-  applyFor = (name, unit) => { this.setState(s => ({ screen:'apply', shareOpen:false, af:{ ...s.af, property: name + (unit ? ' — ' + unit : '') } })); if (typeof window!=='undefined') window.scrollTo(0,0); };
+  applyFor = (name, unit) => { this.setState(s => ({ screen:'apply', shareOpen:false, pendingUrl:'', af:{ ...s.af, property: name + (unit ? ' — ' + unit : '') } })); if (typeof window!=='undefined') window.scrollTo(0,0); };
   waitlistFor = (name, unit) => { this.setState(s => ({ screen:'contact', shareOpen:false, cf:{ ...s.cf, subject:'Waitlist — ' + name + (unit ? ' (' + unit + ')' : ''), message:"I'd like to join the waitlist for " + name + (unit ? ' (' + unit + ')' : '') + ". Please let me know the moment a unit opens up." } })); if (typeof window!=='undefined') window.scrollTo(0,0); };
 
   chipStyle(active) {
@@ -1590,7 +1599,8 @@ class Component extends DCLogic {
     ], 'referral', { referrer: ref, name: r.name.trim(), phone: r.phone.trim(), email: r.email.trim() });
     try { localStorage.setItem('cciRefSent', ref); } catch (e) {}
     this.setState({ refSent: ref, rfError: '' });
-    if (typeof window !== 'undefined') { try { window.open('https://cci2002.managebuilding.com/Resident/rental-application/new', '_blank', 'noopener'); } catch (e) {} }
+    const dest = this.state.pendingUrl || 'https://cci2002.managebuilding.com/Resident/rental-application/new';
+    if (typeof window !== 'undefined') { try { window.open(dest, '_blank', 'noopener'); } catch (e) {} }
   };
   doTour = () => {
     const t = this.state.tf;
@@ -1656,7 +1666,7 @@ class Component extends DCLogic {
         isFullyLeased: p.status !== 'comingsoon' && availCount === 0,
         hasOpenListing: units.some(u => u.listingUrl),
         openListingLabel: (() => { const ls = units.filter(x => x.listingUrl); return ls.length > 1 ? 'See the ' + ls.length + ' open units ↓' : (ls.length ? 'See ' + ls[0].address.replace(' Avenue', '').replace(' · Unit ', ' #') + ' →' : ''); })(),
-        onOpenListing: () => { const ls = units.filter(x => x.listingUrl); if (ls.length > 1) { const el = typeof document !== 'undefined' && document.querySelector('.m-units'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); } else if (ls.length) this.openListing(ls[0].listingUrl); },
+        onOpenListing: () => { const ls = units.filter(x => x.listingUrl); if (ls.length > 1) { const el = typeof document !== 'undefined' && document.querySelector('.m-units'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); } else if (ls.length) this.openListing(ls[0].listingUrl, p.name, ls[0].unit); },
         onOpen: () => this.open(p.id),
         mapUrl: this.propMapUrl(p),
         onMapClick: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
@@ -1667,7 +1677,7 @@ class Component extends DCLogic {
             statusLabel: (u.status === 'available' && u.availDate) ? 'Available ' + u.availDate : m.label,
             pillStyle: 'background:' + m.bg + ';color:' + m.color + ';font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap;flex:none',
             actionLabel: u.listingUrl ? 'See listing →' : (u.status === 'available' ? 'Apply →' : (u.status === 'comingsoon' ? 'Join waitlist' : 'Notify me')),
-            onAction: () => (u.listingUrl ? this.openListing(u.listingUrl) : (u.status === 'available' ? this.applyFor(p.name, u.unit) : this.waitlistFor(p.name, u.unit))),
+            onAction: () => (u.listingUrl ? this.openListing(u.listingUrl, p.name, u.unit) : (u.status === 'available' ? this.applyFor(p.name, u.unit) : this.waitlistFor(p.name, u.unit))),
           };
         }),
       };
@@ -1810,6 +1820,7 @@ class Component extends DCLogic {
       hasCfError: !!st.cfError, cfError: st.cfError,
       hasTfError: !!st.tfError, tfError: st.tfError,
       needsRefInfo: !!st.referrer && st.refSent !== st.referrer,
+      applyHref: st.pendingUrl || 'https://cci2002.managebuilding.com/Resident/rental-application/new',
       noRefInfoNeeded: !(!!st.referrer && st.refSent !== st.referrer),
       rf: st.rf, onRfName: this.bindRf('name'), onRfPhone: this.bindRf('phone'), onRfEmail: this.bindRf('email'),
       hasRfError: !!st.rfError, rfError: st.rfError, submitReferral: this.doReferral,
