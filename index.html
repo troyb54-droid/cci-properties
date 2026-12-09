@@ -719,7 +719,7 @@
           <div style="text-align:center;font-size:12.5px;color:#9A9A92;margin-top:12px">Goes to ccimail2002@gmail.com, then opens our secure Buildium applicant center</div>
         </sc-if>
         <sc-if value="{{ noRefInfoNeeded }}" hint-placeholder-val="{{ true }}">
-        <a href="https://cci2002.managebuilding.com/Resident/rental-application/new" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;width:100%;box-sizing:border-box;background:#E8B21E;color:#0A2240;border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#C99A2E">Start my application →</a>
+        <a href="{{ applyHref }}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;width:100%;box-sizing:border-box;background:#E8B21E;color:#0A2240;border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#C99A2E">Start my application →</a>
         <div style="text-align:center;font-size:12.5px;color:#9A9A92;margin-top:12px">Opens our secure Buildium applicant center</div>
         </sc-if>
       </div>
@@ -801,6 +801,75 @@
       </div>
     </div>
   </div>
+</div>
+</sc-if>
+
+<!-- ================= TENANT REVIEW (direct link: ccirents.com/review) ================= -->
+<sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+<div style="max-width:820px;margin:0 auto;padding:44px 32px 70px">
+  <div style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C99A2E;margin-bottom:10px">Lived with us?</div>
+  <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:42px;letter-spacing:-1px;color:#123A66;margin:0 0 10px">Share your CCI experience</h1>
+  <p style="font-size:16px;line-height:1.55;color:#7A7A72;margin:0 0 26px">Tell future tenants what it's really like to live here, in {{ rvCap }} words or less, so it fits on the site just as you wrote it. We read every review first and only post it with your OK.</p>
+  <sc-if value="{{ reviewed }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#E7F4EC;border:1px solid #B6E0C4;border-radius:18px;padding:30px;text-align:center">
+      <div style="font-size:34px;margin-bottom:10px">✓</div>
+      <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;color:#123A66;margin:0 0 6px">Thanks, {{ rvThanksName }}! We got your review.</h3>
+      <p style="font-size:15px;color:#3A6B4C;margin:0">We'll read it and let you know before it goes up on ccirents.com.</p>
+    </div>
+  </sc-if>
+  <sc-if value="{{ notReviewed }}" hint-placeholder-val="{{ true }}">
+    <div style="background:#fff;border:1px solid #E7DECF;border-radius:22px;padding:28px;box-shadow:0 10px 34px rgba(27,58,83,0.06)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+        <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">First name</label><input sc-camel-auto-complete="given-name" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="James" value="{{ rv.first }}" onChange="{{ onRvFirst }}"></div>
+        <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Last name <span style="font-weight:500;color:#8A8A82">(never shown in full)</span></label><input sc-camel-auto-complete="family-name" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Smith" value="{{ rv.last }}" onChange="{{ onRvLast }}"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+        <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ rv.phone }}" onChange="{{ onRvPhone }}"></div>
+        <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Email</label><input type="email" sc-camel-auto-complete="email" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="you@email.com" value="{{ rv.email }}" onChange="{{ onRvEmail }}"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px">
+      <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Where did you live? <span style="font-weight:500;color:#8A8A82">(optional)</span></label>
+      <select style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66;font-weight:600;cursor:pointer" value="{{ rv.property }}" onChange="{{ onRvProperty }}">
+        <option value="">Pick a property…</option>
+        <!-- Static list: a template loop inside <select> rendered blank options. Keep in step with the properties list below. -->
+        <option value="2253 Orchard">2253 Orchard</option>
+        <option value="38th &amp; Baldwin">38th &amp; Baldwin</option>
+        <option value="46th &amp; St. Paul">46th &amp; St. Paul</option>
+        <option value="3905 Holdrege">3905 Holdrege</option>
+      </select></div>
+      <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Last year you lived here <span style="font-weight:500;color:#8A8A82">(optional)</span></label><input sc-camel-input-mode="numeric" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="2025" value="{{ rv.year }}" onChange="{{ onRvYear }}"></div>
+      </div>
+      <label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">How should your name show on the site?</label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+        <button type="button" style="{{ rvShowInitialStyle }}" onClick="{{ onRvShowInitial }}">{{ rvShowInitialLabel }}</button>
+        <button type="button" style="{{ rvShowFirstStyle }}" onClick="{{ onRvShowFirst }}">{{ rvShowFirstLabel }}</button>
+        <button type="button" style="{{ rvShowInitialsStyle }}" onClick="{{ onRvShowInitials }}">{{ rvShowInitialsLabel }}</button>
+      </div>
+      <div style="font-size:13px;color:#8A8A82;margin-bottom:18px">First name + last initial, first name only, or initials only.</div>
+      <label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Your review</label>
+      <textarea style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66;min-height:130px;resize:vertical;line-height:1.5" placeholder="What did you like about living here? The house, the location, how fast things got fixed…" value="{{ rv.review }}" onChange="{{ onRvReview }}"></textarea>
+      <div style="{{ rvCountStyle }}">{{ rvCountText }}</div>
+      <sc-if value="{{ rvHasPreview }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:13.5px;font-weight:700;color:#123A66;margin:4px 0 8px">How it will look on the site</div>
+        <div style="background:#F4EDE1;border-radius:18px;padding:16px;margin-bottom:18px">
+          <div style="background:#fff;border:1px solid #E7DECF;border-radius:18px;padding:26px;max-width:364px">
+            <div style="color:#E8B21E;font-size:18px;margin-bottom:12px">★★★★★</div>
+            <p style="font-size:15.5px;line-height:1.6;color:#3A3A36;margin:0 0 18px">{{ rvPreviewQuote }}</p>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:42px;height:42px;border-radius:50%;background:#123A66;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px">{{ rvPreviewInitials }}</div>
+              <div><div style="font-weight:700;font-size:14.5px;color:#123A66">{{ rvDisplayName }}</div><div style="font-size:13px;color:#8A8A82">{{ rvRole }}</div></div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+      <div role="checkbox" aria-checked="{{ rvOkAria }}" style="display:flex;gap:12px;align-items:flex-start;cursor:pointer;margin-bottom:18px" onClick="{{ onRvOk }}">
+        <span style="{{ rvOkBoxStyle }}">{{ rvOkMark }}</span>
+        <span style="font-size:14.5px;line-height:1.45;color:#3A3A36">OK to post my review on ccirents.com and CCI's pages with the name I picked.</span>
+      </div>
+      <sc-if value="{{ hasRvError }}" hint-placeholder-val="{{ false }}"><div style="background:#FBE9E7;border:1px solid #E8B4AC;color:#9A2F22;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;margin-bottom:12px">{{ rvError }}</div></sc-if>
+      <button style="width:100%;background:#123A66;color:#fff;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#0A2240" onClick="{{ submitReview }}">Send my review</button>
+    </div>
+  </sc-if>
 </div>
 </sc-if>
 
@@ -1055,6 +1124,9 @@ class Component extends DCLogic {
     faqOpen: 0,
     af: { property:'', name:'', school:'', email:'', phone:'', movein:'', source:'', message:'' },
     cf: { name:'', phone:'', email:'', subject:'', message:'' },
+    rv: { first:'', last:'', phone:'', email:'', property:'', year:'', show:'initial', review:'', ok:false },
+    rvError: '',
+    reviewed: false,
     cfError: '',
     tfError: '',
     tf: { property:'', name:'', email:'', phone:'', date:'', time:'', message:'' },
@@ -1063,6 +1135,7 @@ class Component extends DCLogic {
     rf: { name:'', phone:'', email:'' },
     rfError: '',
     refSent: '',
+    pendingUrl: '',
     copied: '',
     reviews: [],
     submittedMode: 'apply',
@@ -1125,7 +1198,15 @@ class Component extends DCLogic {
     if (new Date(y, m - 1, d) <= new Date()) return 'now';
     return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + d + ', ' + y;
   };
-  openListing = (url) => { if (typeof window !== 'undefined') window.open(url, '_blank', 'noopener'); };
+  openListing = (url, propName, unitLabel) => {
+    const st = this.state;
+    if (st.referrer && st.refSent !== st.referrer) {
+      this.setState(s => ({ screen:'apply', applyMode:'apply', shareOpen:false, pendingUrl: url, af:{ ...s.af, property: (propName || '') + (unitLabel ? ' — ' + unitLabel : '') } }));
+      if (typeof window !== 'undefined') window.scrollTo(0,0);
+      return;
+    }
+    if (typeof window !== 'undefined') window.open(url, '_blank', 'noopener');
+  };
 
   // ===== Portfolio model: each BUILDING (overarching address) contains UNITS =====
   // Unit status: 'available' | 'upcoming' | 'leased'. Set a unit to 'available'
@@ -1285,6 +1366,7 @@ class Component extends DCLogic {
     } catch (e) {}
     const slug = path.replace(/^\//, '').toLowerCase();
     if (slug === 'refer') { this.go('refer'); return; }
+    if (slug === 'review' || slug === 'reviews') { this.go('review'); return; }
     if (slug) {
       const p = this.properties.find(x => x.slug === slug || (x.oldSlugs || []).includes(slug));
       if (p) this.open(p.id);
@@ -1381,9 +1463,9 @@ class Component extends DCLogic {
     setTimeout(() => map.invalidateSize(), 80);
   }
 
-  go = (screen) => { this.setState({ screen, shareOpen:false }); if (typeof window!=='undefined') window.scrollTo(0,0); };
+  go = (screen) => { this.setState({ screen, shareOpen:false, pendingUrl:'' }); if (typeof window!=='undefined') window.scrollTo(0,0); };
   open = (id) => { this.setState({ screen:'detail', propertyId:id, tab:'overview', shareOpen:false }); if (typeof window!=='undefined') window.scrollTo(0,0); };
-  applyFor = (name, unit) => { this.setState(s => ({ screen:'apply', shareOpen:false, af:{ ...s.af, property: name + (unit ? ' — ' + unit : '') } })); if (typeof window!=='undefined') window.scrollTo(0,0); };
+  applyFor = (name, unit) => { this.setState(s => ({ screen:'apply', shareOpen:false, pendingUrl:'', af:{ ...s.af, property: name + (unit ? ' — ' + unit : '') } })); if (typeof window!=='undefined') window.scrollTo(0,0); };
   waitlistFor = (name, unit) => { this.setState(s => ({ screen:'contact', shareOpen:false, cf:{ ...s.cf, subject:'Waitlist — ' + name + (unit ? ' (' + unit + ')' : ''), message:"I'd like to join the waitlist for " + name + (unit ? ' (' + unit + ')' : '') + ". Please let me know the moment a unit opens up." } })); if (typeof window!=='undefined') window.scrollTo(0,0); };
 
   chipStyle(active) {
@@ -1401,6 +1483,65 @@ class Component extends DCLogic {
 
   bindAf = (k) => (e) => this.setState(s => ({ af:{ ...s.af, [k]: e.target.value } }));
   bindCf = (k) => (e) => this.setState(s => ({ cf:{ ...s.cf, [k]: e.target.value } }));
+  // ===== Tenant review form (ccirents.com/review) =====
+  // REVIEW_WORDS caps the review so a review at the cap fits the "What tenants say" card as written
+  // (about 6 lines on a desktop card, 7 on a phone). Change it here and the form, counter and email follow.
+  REVIEW_WORDS = 40;
+  bindRv = (k) => (e) => this.setState(s => ({ rv:{ ...s.rv, [k]: e.target.value } }));
+  capWords = (t) => {
+    const re = /\S+/g; let m, n = 0, end = t.length;
+    while ((m = re.exec(t))) { n++; if (n === this.REVIEW_WORDS) end = m.index + m[0].length; if (n > this.REVIEW_WORDS) return t.slice(0, end); }
+    return t;
+  };
+  countWords = (t) => (String(t || '').match(/\S+/g) || []).length;
+  rvNameParts = (rv) => {
+    const cap = (w) => w ? w.charAt(0).toUpperCase() + w.slice(1) : '';
+    const first = cap(String(rv.first || '').trim().split(/\s+/)[0] || '');
+    const last = String(rv.last || '').trim();
+    return { first, li: last ? last.charAt(0).toUpperCase() : '' };
+  };
+  rvDisplay = (rv, show) => {
+    const { first, li } = this.rvNameParts(rv);
+    const f = first || 'James', l = li || 'S';
+    if (show === 'first') return f;
+    if (show === 'initials') return f.charAt(0) + '.' + l + '.';
+    return f + ' ' + l + '.';
+  };
+  // Line under the name on the card, e.g. "2253 Orchard · through 2025".
+  rvRole = (rv) => { const y = /^\d{4}$/.test(rv.year || '') ? rv.year : ''; return [rv.property, y ? 'through ' + y : ''].filter(Boolean).join(' \u00b7 ') || (y ? 'Resident through ' + y : ''); };
+  rvPill = (active) => 'border:1.5px solid ' + (active ? '#123A66' : '#E7DECF') + ';background:' + (active ? '#123A66' : '#FBF6EE') + ';color:' + (active ? '#fff' : '#123A66') + ';font-size:14.5px;font-weight:700;padding:10px 18px;border-radius:999px;cursor:pointer';
+  submitReview = () => {
+    const rv = this.state.rv;
+    const { first, li } = this.rvNameParts(rv);
+    const full = (String(rv.first || '').trim() + ' ' + String(rv.last || '').trim()).trim();
+    const err = !first ? 'Please add your first name.'
+      : !li ? 'Please add your last name (only the initial is ever shown).'
+      : this.leadError({ name: full, phone: rv.phone, email: rv.email })
+      || (rv.year && !(/^\d{4}$/.test(rv.year) && +rv.year >= 2000 && +rv.year <= new Date().getFullYear() + 1) ? 'Please enter the last year you lived here as 4 digits, like 2025.' : '')
+      || (this.countWords(rv.review) < 3 ? 'Please write a few words about living here.' : '')
+      || (!rv.ok ? 'Please tick the box so we can post your review.' : '');
+    if (err) { this.setState({ rvError: err }); return; }
+    const display = this.rvDisplay(rv, rv.show);
+    const quote = String(rv.review).trim().replace(/\s+/g, ' ');
+    const words = this.countWords(quote);
+    const entry = { quote, name: display };
+    const role = this.rvRole(rv);
+    if (role) entry.role = role;
+    const body = [
+      'TENANT REVIEW from ccirents.com/review', '',
+      'Show name as: ' + display,
+      'Full name: ' + full,
+      'Lived at: ' + (rv.property || 'not given'),
+      'Last year lived there: ' + (rv.year || 'not given'),
+      'OK to post on ccirents.com: Yes', '',
+      'Review (' + words + ' of ' + this.REVIEW_WORDS + ' words):', quote, '',
+      'Ready to paste into reviews.json:', JSON.stringify(entry),
+    ].join('\n');
+    const subject = 'Tenant review — ' + display;
+    this.sendCCI('CCI Website — ' + subject, ['Name: ' + full, 'Mobile phone: ' + (rv.phone || '—'), 'Email: ' + (rv.email || '—'), '', body], 'contact',
+      { name: full, phone: rv.phone, email: rv.email, subject, message: body });
+    this.setState({ reviewed: true, rvError: '' });
+  };
   bindTf = (k) => (e) => this.setState(s => ({ tf:{ ...s.tf, [k]: e.target.value } }));
   bindRf = (k) => (e) => this.setState(s => ({ rf:{ ...s.rf, [k]: e.target.value } }));
   refSentFor(name) { try { return localStorage.getItem('cciRefSent') === name ? name : ''; } catch (e) { return ''; } }
@@ -1458,7 +1599,8 @@ class Component extends DCLogic {
     ], 'referral', { referrer: ref, name: r.name.trim(), phone: r.phone.trim(), email: r.email.trim() });
     try { localStorage.setItem('cciRefSent', ref); } catch (e) {}
     this.setState({ refSent: ref, rfError: '' });
-    if (typeof window !== 'undefined') { try { window.open('https://cci2002.managebuilding.com/Resident/rental-application/new', '_blank', 'noopener'); } catch (e) {} }
+    const dest = this.state.pendingUrl || 'https://cci2002.managebuilding.com/Resident/rental-application/new';
+    if (typeof window !== 'undefined') { try { window.open(dest, '_blank', 'noopener'); } catch (e) {} }
   };
   doTour = () => {
     const t = this.state.tf;
@@ -1524,7 +1666,7 @@ class Component extends DCLogic {
         isFullyLeased: p.status !== 'comingsoon' && availCount === 0,
         hasOpenListing: units.some(u => u.listingUrl),
         openListingLabel: (() => { const ls = units.filter(x => x.listingUrl); return ls.length > 1 ? 'See the ' + ls.length + ' open units ↓' : (ls.length ? 'See ' + ls[0].address.replace(' Avenue', '').replace(' · Unit ', ' #') + ' →' : ''); })(),
-        onOpenListing: () => { const ls = units.filter(x => x.listingUrl); if (ls.length > 1) { const el = typeof document !== 'undefined' && document.querySelector('.m-units'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); } else if (ls.length) this.openListing(ls[0].listingUrl); },
+        onOpenListing: () => { const ls = units.filter(x => x.listingUrl); if (ls.length > 1) { const el = typeof document !== 'undefined' && document.querySelector('.m-units'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); } else if (ls.length) this.openListing(ls[0].listingUrl, p.name, ls[0].unit); },
         onOpen: () => this.open(p.id),
         mapUrl: this.propMapUrl(p),
         onMapClick: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
@@ -1535,7 +1677,7 @@ class Component extends DCLogic {
             statusLabel: (u.status === 'available' && u.availDate) ? 'Available ' + u.availDate : m.label,
             pillStyle: 'background:' + m.bg + ';color:' + m.color + ';font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap;flex:none',
             actionLabel: u.listingUrl ? 'See listing →' : (u.status === 'available' ? 'Apply →' : (u.status === 'comingsoon' ? 'Join waitlist' : 'Notify me')),
-            onAction: () => (u.listingUrl ? this.openListing(u.listingUrl) : (u.status === 'available' ? this.applyFor(p.name, u.unit) : this.waitlistFor(p.name, u.unit))),
+            onAction: () => (u.listingUrl ? this.openListing(u.listingUrl, p.name, u.unit) : (u.status === 'available' ? this.applyFor(p.name, u.unit) : this.waitlistFor(p.name, u.unit))),
           };
         }),
       };
@@ -1566,7 +1708,7 @@ class Component extends DCLogic {
 
     return {
       isHome: st.screen==='home', isBrowse: st.screen==='browse', isDetail: st.screen==='detail',
-      isApply: st.screen==='apply', isContact: st.screen==='contact',
+      isApply: st.screen==='apply', isContact: st.screen==='contact', isReview: st.screen==='review',
       isRefer: st.screen==='refer', isFaq: st.screen==='faq', isMap: st.screen==='map', isHood: st.screen==='hood', isResidents: st.screen==='residents',
       notApplied: !st.applied, applied: st.applied,
       notContacted: !st.contacted, contacted: st.contacted,
@@ -1617,7 +1759,29 @@ class Component extends DCLogic {
       hasApplyProperty: !!(st.af && st.af.property),
       sel,
       onWaitlistSel:()=>this.waitlistFor(sel.name, ''),
-      onReview:()=>{ this.setState(s=>({ screen:'contact', shareOpen:false, cf:{...s.cf, subject:'Tenant review', message:'I lived at (property) and wanted to share my experience: '} })); if(typeof window!=='undefined') window.scrollTo(0,0); },
+      onReview:()=>this.go('review'),
+      rv: st.rv, reviewed: st.reviewed, notReviewed: !st.reviewed, rvCap: String(this.REVIEW_WORDS),
+      rvThanksName: this.rvNameParts(st.rv).first || 'friend',
+      onRvFirst:this.bindRv('first'), onRvLast:this.bindRv('last'), onRvPhone:this.bindRv('phone'), onRvEmail:this.bindRv('email'), onRvProperty:this.bindRv('property'),
+      onRvYear:(e)=>{ const v = String(e.target.value || '').replace(/\D/g, '').slice(0, 4); this.setState(s => ({ rv:{ ...s.rv, year: v } })); },
+      rvRole: this.rvRole(st.rv),
+      onRvReview:(e)=>{ const v = this.capWords(e.target.value); this.setState(s => ({ rv:{ ...s.rv, review: v } })); },
+      onRvShowInitial:()=>this.setState(s => ({ rv:{ ...s.rv, show:'initial' } })),
+      onRvShowFirst:()=>this.setState(s => ({ rv:{ ...s.rv, show:'first' } })),
+      onRvShowInitials:()=>this.setState(s => ({ rv:{ ...s.rv, show:'initials' } })),
+      rvShowInitialStyle: this.rvPill(st.rv.show==='initial'), rvShowFirstStyle: this.rvPill(st.rv.show==='first'), rvShowInitialsStyle: this.rvPill(st.rv.show==='initials'),
+      rvShowInitialLabel: this.rvDisplay(st.rv, 'initial'), rvShowFirstLabel: this.rvDisplay(st.rv, 'first'), rvShowInitialsLabel: this.rvDisplay(st.rv, 'initials'),
+      rvDisplayName: this.rvDisplay(st.rv, st.rv.show),
+      rvPreviewInitials: this.rvDisplay(st.rv, st.rv.show).split(/\s+/).map(w => w[0] || '').join('').slice(0,2).toUpperCase(),
+      rvHasPreview: this.countWords(st.rv.review) > 0,
+      rvPreviewQuote: '“' + String(st.rv.review || '').trim().replace(/\s+/g, ' ') + '”',
+      rvCountText: (() => { const n = this.countWords(st.rv.review), c = this.REVIEW_WORDS; return n + ' of ' + c + ' words' + (n >= c ? ' (that\'s the limit)' : ''); })(),
+      rvCountStyle: 'text-align:right;font-size:13px;font-weight:700;margin:6px 0 14px;color:' + (this.countWords(st.rv.review) >= this.REVIEW_WORDS ? '#9A2F22' : '#8A8A82'),
+      onRvOk:()=>this.setState(s => ({ rv:{ ...s.rv, ok: !s.rv.ok } })),
+      rvOkAria: st.rv.ok ? 'true' : 'false', rvOkMark: st.rv.ok ? '✓' : '',
+      rvOkBoxStyle: 'flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #123A66;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;background:' + (st.rv.ok ? '#123A66' : '#fff'),
+      hasRvError: !!st.rvError, rvError: st.rvError,
+      submitReview: this.submitReview,
       fCampus: st.fCampus, fAvail: st.fAvail, sort: st.sort,
       onHeroCampus:(e)=>this.setState({fCampus:e.target.value}),
       onHeroAvail:(e)=>this.setState({fAvail:e.target.value}),
@@ -1656,6 +1820,7 @@ class Component extends DCLogic {
       hasCfError: !!st.cfError, cfError: st.cfError,
       hasTfError: !!st.tfError, tfError: st.tfError,
       needsRefInfo: !!st.referrer && st.refSent !== st.referrer,
+      applyHref: st.pendingUrl || 'https://cci2002.managebuilding.com/Resident/rental-application/new',
       noRefInfoNeeded: !(!!st.referrer && st.refSent !== st.referrer),
       rf: st.rf, onRfName: this.bindRf('name'), onRfPhone: this.bindRf('phone'), onRfEmail: this.bindRf('email'),
       hasRfError: !!st.rfError, rfError: st.rfError, submitReferral: this.doReferral,
