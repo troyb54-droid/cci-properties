@@ -711,7 +711,7 @@
           <div style="font-size:14.5px;line-height:1.5;color:#3C3C36;margin-bottom:14px">First, tell us who you are so we can credit {{ referrerName }} when your group signs.</div>
           <div style="display:grid;gap:14px;margin-bottom:16px">
             <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Full name</label><input sc-camel-auto-complete="name" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Jordan Reyes" value="{{ rf.name }}" onChange="{{ onRfName }}"></div>
-            <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ rf.phone }}" onChange="{{ onRfPhone }}"></div>
+            <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ rf.phone }}" onChange="{{ onRfPhone }}"><div style="font-size:12px;line-height:1.45;color:#7A7A72;margin-top:6px">By sharing your mobile number, you agree that CCI may text you about this request. Message and data rates may apply. Reply STOP to opt out at any time. See our <a href="/privacy" target="_blank" rel="noopener" style="color:#123A66;text-decoration:underline">Privacy Policy</a>.</div></div>
             <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Email</label><input type="email" sc-camel-auto-complete="email" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="you@huskers.unl.edu" value="{{ rf.email }}" onChange="{{ onRfEmail }}"></div>
           </div>
           <sc-if value="{{ hasRfError }}" hint-placeholder-val="{{ false }}"><div style="background:#FBE9E7;border:1px solid #E8B4AC;color:#9A2F22;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;margin-bottom:12px">{{ rfError }}</div></sc-if>
@@ -741,7 +741,7 @@
           <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Email</label><input type="email" sc-camel-auto-complete="email" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="you@huskers.unl.edu" value="{{ tf.email }}" onChange="{{ onTfEmail }}"></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
-          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ tf.phone }}" onChange="{{ onTfPhone }}"></div>
+          <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ tf.phone }}" onChange="{{ onTfPhone }}"><div style="font-size:12px;line-height:1.45;color:#7A7A72;margin-top:6px">By sharing your mobile number, you agree that CCI may text you about this request. Message and data rates may apply. Reply STOP to opt out at any time. See our <a href="/privacy" target="_blank" rel="noopener" style="color:#123A66;text-decoration:underline">Privacy Policy</a>.</div></div>
           <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Preferred date</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Sat, May 9" value="{{ tf.date }}" onChange="{{ onTfDate }}"></div>
         </div>
         <div style="margin-bottom:18px"><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Tour type &amp; best time</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="In-person, video walkthrough, or group tour — afternoons best" value="{{ tf.time }}" onChange="{{ onTfTime }}"></div>
@@ -778,7 +778,7 @@
             <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Email</label><input type="email" sc-camel-auto-complete="email" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="you@email.com" value="{{ cf.email }}" onChange="{{ onCfEmail }}"></div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
-            <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ cf.phone }}" onChange="{{ onCfPhone }}"></div>
+            <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ cf.phone }}" onChange="{{ onCfPhone }}"><div style="font-size:12px;line-height:1.45;color:#7A7A72;margin-top:6px">By sharing your mobile number, you agree that CCI may text you about this request. Message and data rates may apply. Reply STOP to opt out at any time. See our <a href="/privacy" target="_blank" rel="noopener" style="color:#123A66;text-decoration:underline">Privacy Policy</a>.</div></div>
             <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Subject</label><input style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Tour request, availability, referral…" value="{{ cf.subject }}" onChange="{{ onCfSubject }}"></div>
           </div>
           <div style="margin-bottom:18px"><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Message</label><textarea style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66;min-height:120px;resize:vertical" placeholder="Tell us what you're looking for…" value="{{ cf.message }}" onChange="{{ onCfMessage }}"></textarea></div>
@@ -824,7 +824,7 @@
         <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Last name <span style="font-weight:500;color:#8A8A82">(never shown in full)</span></label><input sc-camel-auto-complete="family-name" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Smith" value="{{ rv.last }}" onChange="{{ onRvLast }}"></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
-        <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ rv.phone }}" onChange="{{ onRvPhone }}"></div>
+        <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ rv.phone }}" onChange="{{ onRvPhone }}"><div style="font-size:12px;line-height:1.45;color:#7A7A72;margin-top:6px">By sharing your mobile number, you agree that CCI may text you about this request. Message and data rates may apply. Reply STOP to opt out at any time. See our <a href="/privacy" target="_blank" rel="noopener" style="color:#123A66;text-decoration:underline">Privacy Policy</a>.</div></div>
         <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Email</label><input type="email" sc-camel-auto-complete="email" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="you@email.com" value="{{ rv.email }}" onChange="{{ onRvEmail }}"></div>
       </div>
       <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px">
@@ -870,6 +870,46 @@
       <button style="width:100%;background:#123A66;color:#fff;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#0A2240" onClick="{{ submitReview }}">Send my review</button>
     </div>
   </sc-if>
+</div>
+</sc-if>
+
+<!-- ================= PRIVACY POLICY (direct link: ccirents.com/privacy) ================= -->
+<sc-if value="{{ isPrivacy }}" hint-placeholder-val="{{ false }}">
+<div style="max-width:820px;margin:0 auto;padding:44px 32px 70px">
+  <div style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C99A2E;margin-bottom:10px">Privacy</div>
+  <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:42px;letter-spacing:-1px;color:#123A66;margin:0 0 10px">Privacy Policy</h1>
+  <p style="font-size:14px;color:#7A7A72;margin:0 0 22px">Effective [date it goes live]</p>
+  <p style="font-size:15.5px;line-height:1.65;color:#3A3A36;margin:0 0 12px">CCI (Century Club Investments, LLC and Campus Connect Investments, LLC) rents student housing in Lincoln, Nebraska. This page explains what we collect on ccirents.com and what we do with it.</p>
+  <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:#123A66;margin:30px 0 8px">What we collect</h2>
+  <ul style="font-size:15.5px;line-height:1.65;color:#3A3A36;margin:0 0 12px;padding-left:22px">
+    <li style="margin-bottom:6px">When you fill out a form (contact, waitlist, tour request, referral or review), we get your name, mobile number, email address and anything you write to us.</li>
+    <li style="margin-bottom:6px">Tour requests also include the property, day and time you pick. Reviews also include where you lived, the last year you lived there and how you'd like your name shown.</li>
+    <li style="margin-bottom:6px">If you came to our site from a friend's referral link, we get that friend's name so we can credit them.</li>
+    <li style="margin-bottom:6px">Our site doesn't use cookies, ads or analytics trackers. It saves the referral name in your own browser so the right person gets credit. Our web host keeps standard server records, like IP address and browser type, to run and protect the site.</li>
+  </ul>
+  <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:#123A66;margin:30px 0 8px">How we use it</h2>
+  <p style="font-size:15.5px;line-height:1.65;color:#3A3A36;margin:0 0 12px">We use your information to answer your questions, set up tours, track referrals, post reviews you've allowed, and help you lease and live in our homes. We don't sell or rent your information to anyone.</p>
+  <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:#123A66;margin:30px 0 8px">Texts</h2>
+  <p style="font-size:15.5px;line-height:1.65;color:#3A3A36;margin:0 0 12px">We text because it's how most students prefer to hear from us. When you give us your mobile number on this site, you agree that we may text you about what you asked for, such as a tour, an opening, your application or your lease. Message and data rates may apply. Reply STOP at any time to stop texts, or reply HELP for help. You can also email us to opt out. We never share your mobile number or texting consent with anyone else for their own marketing.</p>
+  <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:#123A66;margin:30px 0 8px">Who else sees it</h2>
+  <ul style="font-size:15.5px;line-height:1.65;color:#3A3A36;margin:0 0 12px;padding-left:22px">
+    <li style="margin-bottom:6px">CCI's owners and staff, who read form submissions by email.</li>
+    <li style="margin-bottom:6px">Netlify, which hosts our website and receives form submissions.</li>
+    <li style="margin-bottom:6px">Google, which provides our email.</li>
+    <li style="margin-bottom:6px">Buildium, our property management system. When you apply, sign a lease or pay rent, you enter your information on Buildium's site, and Buildium's privacy policy applies there. We may also record referrals and inquiries in Buildium.</li>
+    <li style="margin-bottom:6px">The maps on our site load from Esri and our fonts load from Google, so those services see your IP address the way any website does. Map links open Google Maps.</li>
+    <li style="margin-bottom:6px">Anyone the law requires us to share it with.</li>
+  </ul>
+  <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:#123A66;margin:30px 0 8px">Reviews</h2>
+  <p style="font-size:15.5px;line-height:1.65;color:#3A3A36;margin:0 0 12px">We post a review only if you gave permission on the review form, and we show your name the way you chose. Ask us any time and we'll change or remove your review.</p>
+  <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:#123A66;margin:30px 0 8px">Your choices</h2>
+  <p style="font-size:15.5px;line-height:1.65;color:#3A3A36;margin:0 0 12px">Email us at <a href="mailto:ccimail2002@gmail.com" style="color:#123A66;font-weight:700">ccimail2002@gmail.com</a> to see, correct or delete the information you've sent us. We keep inquiries that don't lead to a lease for up to two years. We keep lease and payment records as long as the law and our accounting need them.</p>
+  <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:#123A66;margin:30px 0 8px">Children</h2>
+  <p style="font-size:15.5px;line-height:1.65;color:#3A3A36;margin:0 0 12px">This site is for adults looking for housing. We don't knowingly collect information from children under 13.</p>
+  <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:#123A66;margin:30px 0 8px">Changes</h2>
+  <p style="font-size:15.5px;line-height:1.65;color:#3A3A36;margin:0 0 12px">If we change this policy, we'll update this page and the date at the top.</p>
+  <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:#123A66;margin:30px 0 8px">Contact us</h2>
+  <p style="font-size:15.5px;line-height:1.65;color:#3A3A36;margin:0 0 12px">CCI, 3900 Old Cheney Road #201-118, Lincoln, NE 68516<br><a href="mailto:ccimail2002@gmail.com" style="color:#123A66;font-weight:700">ccimail2002@gmail.com</a><br><a href="tel:+14024506550" style="color:#123A66;font-weight:700">(402) 450-6550</a></p>
 </div>
 </sc-if>
 
@@ -1101,7 +1141,7 @@
     </div>
     <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
       <div style="font-size:13px;color:#7E94A4">© 2026 Century Club Investments, LLC &amp; Campus Connect Investments, LLC · Lincoln, NE</div>
-      <div style="font-size:13px;color:#7E94A4">Applications &amp; leasing powered by Buildium</div>
+      <div style="font-size:13px;color:#7E94A4"><a href="/privacy" style="color:#C2D0DC;text-decoration:none">Privacy Policy</a> · Applications &amp; leasing powered by Buildium</div>
     </div>
   </div>
 </div>
@@ -1367,6 +1407,7 @@ class Component extends DCLogic {
     const slug = path.replace(/^\//, '').toLowerCase();
     if (slug === 'refer') { this.go('refer'); return; }
     if (slug === 'review' || slug === 'reviews') { this.go('review'); return; }
+    if (slug === 'privacy' || slug === 'privacy-policy') { this.go('privacy'); return; }
     if (slug) {
       const p = this.properties.find(x => x.slug === slug || (x.oldSlugs || []).includes(slug));
       if (p) this.open(p.id);
@@ -1708,7 +1749,7 @@ class Component extends DCLogic {
 
     return {
       isHome: st.screen==='home', isBrowse: st.screen==='browse', isDetail: st.screen==='detail',
-      isApply: st.screen==='apply', isContact: st.screen==='contact', isReview: st.screen==='review',
+      isApply: st.screen==='apply', isContact: st.screen==='contact', isReview: st.screen==='review', isPrivacy: st.screen==='privacy',
       isRefer: st.screen==='refer', isFaq: st.screen==='faq', isMap: st.screen==='map', isHood: st.screen==='hood', isResidents: st.screen==='residents',
       notApplied: !st.applied, applied: st.applied,
       notContacted: !st.contacted, contacted: st.contacted,
