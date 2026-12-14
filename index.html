@@ -321,18 +321,23 @@
     <div style="max-width:1200px;margin:0 auto;padding:60px 32px">
       <sc-if value="{{ hasReviews }}" hint-placeholder-val="{{ false }}">
       <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:36px;letter-spacing:-0.8px;color:#123A66;margin:0 0 30px;text-align:center">What tenants say</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px">
-        <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="3">
-          <div style="background:#fff;border:1px solid #E7DECF;border-radius:18px;padding:26px">
-            <div style="color:#E8B21E;font-size:18px;margin-bottom:12px">★★★★★</div>
-            <p style="font-size:15.5px;line-height:1.6;color:#3A3A36;margin:0 0 18px">{{ t.quote }}</p>
-            <div style="display:flex;align-items:center;gap:12px">
-              <div style="width:42px;height:42px;border-radius:50%;background:{{ t.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px">{{ t.initials }}</div>
-              <div><div style="font-weight:700;font-size:14.5px;color:#123A66">{{ t.name }}</div><div style="font-size:13px;color:#8A8A82">{{ t.role }}</div></div>
-            </div>
-          </div>
-        </sc-for>
+      <div style="background:#fff;border:1px solid #E7DECF;border-radius:18px;padding:34px 40px;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+        <div style="color:#E8B21E;font-size:20px;margin-bottom:14px">★★★★★</div>
+        <p style="font-size:19px;line-height:1.6;color:#3A3A36;margin:0 0 20px;max-width:860px">{{ review.quote }}</p>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:50%;background:{{ review.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px">{{ review.initials }}</div>
+          <div style="text-align:left"><div style="font-weight:700;font-size:15px;color:#123A66">{{ review.name }}</div><div style="font-size:13px;color:#8A8A82">{{ review.role }}</div></div>
+        </div>
       </div>
+      <sc-if value="{{ manyReviews }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px">
+        <button aria-label="Previous review" style="background:none;border:1.5px solid #D9CDB8;color:#123A66;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;line-height:1" style-hover="border-color:#123A66" onClick="{{ onPrevReview }}">‹</button>
+        <sc-for list="{{ reviewDots }}" as="d" hint-placeholder-count="2">
+          <button aria-label="{{ d.label }}" style="{{ d.style }}" onClick="{{ d.onPick }}"></button>
+        </sc-for>
+        <button aria-label="Next review" style="background:none;border:1.5px solid #D9CDB8;color:#123A66;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;line-height:1" style-hover="border-color:#123A66" onClick="{{ onNextReview }}">›</button>
+      </div>
+      </sc-if>
       </sc-if>
       <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:30px;flex-wrap:wrap">
         <span style="font-size:15px;color:#6E6E66">Lived with us? Share your experience — we review every note before it's posted.</span>
@@ -1178,6 +1183,7 @@ class Component extends DCLogic {
     pendingUrl: '',
     copied: '',
     reviews: [],
+    reviewIdx: 0,
     submittedMode: 'apply',
     liveListings: null,
   };
@@ -1429,10 +1435,28 @@ class Component extends DCLogic {
     this.loadLiveListings();
     if (typeof fetch !== 'undefined') {
       fetch('reviews.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : []).then(list => {
-        if (Array.isArray(list)) this.setState({ reviews: list.filter(x => x && x.quote && x.name) });
+        if (Array.isArray(list)) this.setState({ reviews: list.filter(x => x && x.quote && x.name), reviewIdx: 0 });
       }).catch(() => {});
     }
+    this.startReviewTimer();
   }
+  componentWillUnmount() { if (this.reviewTimer) clearInterval(this.reviewTimer); }
+
+  // One full-width review bar that rotates through every review in reviews.json.
+  // New reviews join the rotation just by being added to reviews.json.
+  REVIEW_ROTATE_MS = 7000;
+  startReviewTimer() {
+    if (typeof window === 'undefined') return;
+    if (this.reviewTimer) clearInterval(this.reviewTimer);
+    this.reviewTimer = setInterval(() => this.stepReview(1, true), this.REVIEW_ROTATE_MS);
+  }
+  stepReview = (dir, auto) => {
+    const n = (this.state.reviews || []).length;
+    if (n < 2) return;
+    this.setState(s => ({ reviewIdx: (((s.reviewIdx || 0) + dir) % n + n) % n }));
+    if (!auto) this.startReviewTimer();
+  };
+  pickReview = (i) => { this.setState({ reviewIdx: i }); this.startReviewTimer(); };
   componentDidUpdate() { this.ensureMap(); }
 
   ensureMap() {
@@ -1768,11 +1792,24 @@ class Component extends DCLogic {
       filteredCount: String(filtered.length),
       browseCountText: (() => { const b = filtered.reduce((s,p) => s + (p.buildings || 1), 0); return b + (b === 1 ? ' building' : ' buildings') + ' · ' + totalUnits + ' units across the portfolio'; })(),
       hasReviews: (st.reviews || []).length > 0,
-      testimonials: (st.reviews || []).map((r, i) => ({
-        quote: '\u201c' + r.quote + '\u201d', name: r.name, role: r.role || '',
-        initials: r.name.split(/\s+/).map(w => w[0] || '').join('').slice(0,2).toUpperCase(),
-        color: this.reviewColors[i % this.reviewColors.length],
-      })),
+      ...(() => {
+        const list = st.reviews || [], n = list.length, at = n ? ((st.reviewIdx || 0) % n) : 0, r = list[at];
+        return {
+          manyReviews: n > 1,
+          review: r ? {
+            quote: '\u201c' + r.quote + '\u201d', name: r.name, role: r.role || '',
+            initials: r.name.split(/\s+/).map(w => w[0] || '').join('').slice(0,2).toUpperCase(),
+            color: this.reviewColors[at % this.reviewColors.length],
+          } : { quote:'', name:'', role:'', initials:'', color:'#123A66' },
+          reviewDots: list.map((x, i) => ({
+            label: 'Show review ' + (i + 1) + ' of ' + n,
+            style: 'width:10px;height:10px;padding:0;border-radius:50%;border:none;cursor:pointer;background:' + (i === at ? '#123A66' : '#D9CDB8'),
+            onPick: () => this.pickReview(i),
+          })),
+          onPrevReview: () => this.stepReview(-1),
+          onNextReview: () => this.stepReview(1),
+        };
+      })(),
       socialPosts: this.socialPosts,
       hoodAreas: this.hood.areas.map(a => ({
         ...a,
