@@ -554,14 +554,14 @@
           <div style="flex:1;min-width:0">
             <div style="font-weight:700;font-size:14.5px;color:#123A66">{{ u.unit }}</div>
             <div style="font-size:13px;color:#9A9A92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ u.address }}</div>
-            <sc-if value="{{ u.hasMoveIn }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ u.hasApplyDates }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:7px">
-                <span style="background:#E8B21E;color:#0A2240;font-size:11px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;padding:4px 9px;border-radius:999px">Pick your move-in</span>
+                <sc-if value="{{ u.hasMoveIn }}" hint-placeholder-val="{{ false }}"><span style="background:#E8B21E;color:#0A2240;font-size:11px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;padding:4px 9px;border-radius:999px">Pick your move-in</span></sc-if>
                 <sc-for list="{{ u.moveInChips }}" as="c" hint-placeholder-count="3">
-                  <button style="{{ c.style }}" onClick="{{ c.onPick }}">{{ c.label }}</button>
+                  <button style="{{ c.style }}" style-hover="background:#123A66;color:#fff;border-color:#123A66" onClick="{{ c.onPick }}">{{ c.label }}</button>
                 </sc-for>
               </div>
-              <div style="font-size:11.5px;color:#8A8A82;margin-top:4px">First group to sign gets their date.</div>
+              <sc-if value="{{ u.hasMoveIn }}" hint-placeholder-val="{{ false }}"><div style="font-size:11.5px;color:#8A8A82;margin-top:4px">Tap your move-in date to apply. First group to sign gets their date.</div></sc-if>
             </sc-if>
           </div>
           <div style="{{ u.pillStyle }}">{{ u.statusLabel }}</div>
@@ -745,14 +745,14 @@
           <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#123A66;color:#E8B21E;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">3</span><span style="font-size:15.5px;line-height:1.5;color:#3C3C36">Once approved, you sign your lease and pay rent in the same account.</span></div>
         </div>
         <sc-if value="{{ needsRefInfo }}" hint-placeholder-val="{{ false }}">
-          <div style="font-size:14.5px;line-height:1.5;color:#3C3C36;margin-bottom:14px">First, tell us who you are so we can credit {{ referrerName }} when your group signs.</div>
+          <div style="font-size:14.5px;line-height:1.5;color:#3C3C36;margin-bottom:14px">{{ leadIntro }}</div>
           <div style="display:grid;gap:14px;margin-bottom:16px">
             <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Full name</label><input sc-camel-auto-complete="name" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="Jordan Reyes" value="{{ rf.name }}" onChange="{{ onRfName }}"></div>
             <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Mobile phone (we text)</label><input type="tel" sc-camel-input-mode="tel" sc-camel-auto-complete="tel" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="(402) 555-0142" value="{{ rf.phone }}" onChange="{{ onRfPhone }}"><div style="font-size:12px;line-height:1.45;color:#7A7A72;margin-top:6px">By sharing your mobile number, you agree that CCI may text you about this request from (402) 450-6550 or (402) 525-7633. Message and data rates may apply. Reply STOP to opt out at any time. See our <a href="/privacy" target="_blank" rel="noopener" style="color:#123A66;text-decoration:underline">Privacy Policy</a>.</div></div>
             <div><label style="display:block;font-size:13.5px;font-weight:700;color:#123A66;margin-bottom:7px">Email</label><input type="email" sc-camel-auto-complete="email" style="width:100%;border:1.5px solid #E7DECF;background:#FBF6EE;border-radius:12px;padding:13px 14px;font-size:15px;color:#123A66" placeholder="you@huskers.unl.edu" value="{{ rf.email }}" onChange="{{ onRfEmail }}"></div>
           </div>
           <sc-if value="{{ hasRfError }}" hint-placeholder-val="{{ false }}"><div style="background:#FBE9E7;border:1px solid #E8B4AC;color:#9A2F22;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;margin-bottom:12px">{{ rfError }}</div></sc-if>
-          <button style="width:100%;background:#E8B21E;color:#0A2240;border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#C99A2E" onClick="{{ submitReferral }}">Continue to my application →</button>
+          <button style="width:100%;background:#E8B21E;color:#0A2240;border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#C99A2E" onClick="{{ submitReferral }}">{{ leadButton }}</button>
           <div style="text-align:center;font-size:12.5px;color:#9A9A92;margin-top:12px">Goes to ccimail2002@gmail.com, then opens our secure Buildium applicant center</div>
         </sc-if>
         <sc-if value="{{ noRefInfoNeeded }}" hint-placeholder-val="{{ true }}">
@@ -1220,6 +1220,7 @@ class Component extends DCLogic {
     liveListings: null,
     moveIn: {},
     moveInPick: '',
+    pickSent: '',
   };
 
   // ===== Buildium listings =====
@@ -1269,7 +1270,7 @@ class Component extends DCLogic {
   };
   unitsWithListings = (p) => (p.units || []).map(u => {
     const l = (this.state.liveListings || this.listings)[u.address];
-    return l ? { ...u, status:'available', availDate:this.availText(l.avail), moveIns:this.moveInOptions(l.avail), listingUrl:this.buildiumRentals + '/' + l.listingId } : u;
+    return l ? { ...u, status:'available', availDate:this.availText(l.avail), availIso:l.avail, moveIns:this.moveInOptions(l.avail), listingUrl:this.buildiumRentals + '/' + l.listingId } : u;
   });
   // Summer move-ins. Buildium holds one Available date per unit (set a few days after
   // the last lease ends). For a date from May 15 through Aug 1, students can pick that
@@ -1298,15 +1299,21 @@ class Component extends DCLogic {
     if (new Date(y, m - 1, d) <= new Date()) return 'now';
     return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + d + ', ' + y;
   };
-  openListing = (url, propName, unitLabel, address) => {
+  openListing = (url, propName, unitLabel, address, pickIso) => {
     const st = this.state;
-    const pick = (address && (st.moveIn || {})[address]) || '';
+    const pick = pickIso || '';
     if (pick || (st.referrer && st.refSent !== st.referrer)) {
       this.setState(s => ({ screen:'apply', applyMode:'apply', shareOpen:false, pendingUrl: url, moveInPick: pick, af:{ ...s.af, property: (propName || '') + (unitLabel ? ' — ' + unitLabel : ''), movein: pick ? this.moveInLong(pick) : s.af.movein } }));
       if (typeof window !== 'undefined') window.scrollTo(0,0);
       return;
     }
     if (typeof window !== 'undefined') window.open(url, '_blank', 'noopener');
+  };
+  // "Apply for Jul 1": the date button is the apply button. It saves the pick and goes to the
+  // apply step, which asks name, cell and email, emails CCI the pick, then opens Buildium.
+  applyForDate = (url, propName, unitLabel, address, iso) => {
+    this.setState(s => ({ moveIn: { ...(s.moveIn || {}), [address]: iso } }));
+    this.openListing(url, propName, unitLabel, address, iso);
   };
 
   // ===== Portfolio model: each BUILDING (overarching address) contains UNITS =====
@@ -1583,7 +1590,7 @@ class Component extends DCLogic {
     setTimeout(() => map.invalidateSize(), 80);
   }
 
-  go = (screen) => { this.setState({ screen, shareOpen:false, pendingUrl:'', moveInPick:'' }); if (typeof window!=='undefined') window.scrollTo(0,0); };
+  go = (screen) => { this.setState({ screen, shareOpen:false, pendingUrl:'', moveInPick:'', pickSent:'' }); if (typeof window!=='undefined') window.scrollTo(0,0); };
   open = (id) => { this.setState({ screen:'detail', propertyId:id, tab:'overview', shareOpen:false }); if (typeof window!=='undefined') window.scrollTo(0,0); };
   applyFor = (name, unit, address) => { const pick = (address && (this.state.moveIn || {})[address]) || ''; this.setState(s => ({ screen:'apply', shareOpen:false, pendingUrl:'', moveInPick: pick, af:{ ...s.af, property: name + (unit ? ' — ' + unit : ''), movein: pick ? this.moveInLong(pick) : s.af.movein } })); if (typeof window!=='undefined') window.scrollTo(0,0); };
   waitlistFor = (name, unit) => { this.setState(s => ({ screen:'contact', shareOpen:false, cf:{ ...s.cf, subject:'Waitlist — ' + name + (unit ? ' (' + unit + ')' : ''), message:"I'd like to join the waitlist for " + name + (unit ? ' (' + unit + ')' : '') + ". Please let me know the moment a unit opens up." } })); if (typeof window!=='undefined') window.scrollTo(0,0); };
@@ -1709,6 +1716,24 @@ class Component extends DCLogic {
     const r = this.state.rf, ref = this.state.referrer || '';
     const err = this.leadError(r);
     if (err) { this.setState({ rfError: err }); return; }
+    const pick = this.state.moveInPick, unit = (this.state.af && this.state.af.property) || '';
+    if (pick) {
+      // Every move-in pick emails CCI (through the contact form, which already mails ccimail2002),
+      // so the pick can be matched to the Buildium application by name or cell.
+      const when = this.moveInLong(pick);
+      const lines = ['Move-in date picked on the CCI website, heading to the Buildium application', '',
+        'Move-in pick: ' + when, 'Unit: ' + (unit || '—'), 'Name: ' + r.name.trim(), 'Mobile phone: ' + r.phone.trim(), 'Email: ' + r.email.trim(),
+        'Referred by: ' + (ref || '—')];
+      this.sendCCI('Move-in pick: ' + when + ' · ' + (unit || 'unit') + ' · ' + r.name.trim(), lines, 'contact',
+        { name: r.name.trim(), phone: r.phone.trim(), email: r.email.trim(), message: lines.join('\n') });
+      this.setState({ pickSent: pick + '|' + unit });
+    }
+    if (!ref || this.state.refSent === ref) {
+      this.setState({ rfError: '' });
+      const d = this.state.pendingUrl || 'https://cci2002.managebuilding.com/Resident/rental-application/new';
+      if (typeof window !== 'undefined') { try { window.open(d, '_blank', 'noopener'); } catch (e) {} }
+      return;
+    }
     const subject = 'Referral from ' + ref + ': ' + r.name.trim() + ', ' + r.phone.trim() + ', ' + r.email.trim();
     this.sendCCI(subject, [
       'Referred visitor heading to the Buildium application', '',
@@ -1744,6 +1769,9 @@ class Component extends DCLogic {
 
   renderVals() {
     const st = this.state;
+    const refPending = !!st.referrer && st.refSent !== st.referrer;
+    const pickPending = !!st.moveInPick && st.pickSent !== st.moveInPick + '|' + ((st.af && st.af.property) || '');
+    const needsLead = refPending || pickPending;
     const fmt = (n) => '$' + n.toLocaleString('en-US');
     const statusMeta = {
       available: { label:'Available now', bg:'#E7F4EC', color:'#1E7A45' },
@@ -1794,6 +1822,10 @@ class Component extends DCLogic {
         onMapClick: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
         unitRows: [...units].sort((a, b) => (a.status === 'available' ? 0 : 1) - (b.status === 'available' ? 0 : 1)).map((u, i) => {
           const m = statusMeta[u.status] || statusMeta.leased;
+          // Apply-by-date buttons: summer units get each move-in option; other listed units with a
+          // future Available date get one "Apply for <date>" button.
+          const applyDates = (u.moveIns && u.moveIns.length) ? u.moveIns
+            : ((u.listingUrl && u.availIso && u.availDate && u.availDate !== 'now') ? [u.availIso] : []);
           return {
             ...u, idx: i,
             statusLabel: (u.status === 'available' && u.availDate) ? 'Available ' + u.availDate : m.label,
@@ -1801,12 +1833,13 @@ class Component extends DCLogic {
             actionLabel: u.listingUrl ? 'See listing →' : (u.status === 'available' ? 'Apply →' : (u.status === 'comingsoon' ? 'Join waitlist' : 'Notify me')),
             onAction: () => (u.listingUrl ? this.openListing(u.listingUrl, p.name, u.unit, u.address) : (u.status === 'available' ? this.applyFor(p.name, u.unit, u.address) : this.waitlistFor(p.name, u.unit))),
             hasMoveIn: !!(u.moveIns && u.moveIns.length),
-            moveInChips: (u.moveIns || []).map(iso => {
+            hasApplyDates: applyDates.length > 0,
+            moveInChips: applyDates.map(iso => {
               const on = (st.moveIn || {})[u.address] === iso;
               return {
-                label: this.moveInShort(iso),
-                style: 'border:1.5px solid ' + (on ? '#123A66' : '#E8B21E') + ';background:' + (on ? '#123A66' : '#FDF3E0') + ';color:' + (on ? '#fff' : '#123A66') + ';border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:800;cursor:pointer',
-                onPick: () => this.setState(s => ({ moveIn: { ...(s.moveIn || {}), [u.address]: on ? '' : iso } })),
+                label: 'Apply for ' + this.moveInShort(iso),
+                style: 'border:1.5px solid ' + (on ? '#123A66' : '#E8B21E') + ';background:' + (on ? '#123A66' : '#E8B21E') + ';color:' + (on ? '#fff' : '#0A2240') + ';border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800;cursor:pointer',
+                onPick: () => this.applyForDate(u.listingUrl, p.name, u.unit, u.address, iso),
               };
             }),
           };
@@ -1965,9 +1998,13 @@ class Component extends DCLogic {
         this.setState({contacted:true, cfError:''}); },
       hasCfError: !!st.cfError, cfError: st.cfError,
       hasTfError: !!st.tfError, tfError: st.tfError,
-      needsRefInfo: !!st.referrer && st.refSent !== st.referrer,
+      needsRefInfo: needsLead,
+      leadIntro: refPending
+        ? 'First, tell us who you are so we can credit ' + st.referrer + ' when your group signs' + (st.moveInPick ? ' and hold your ' + this.moveInShort(st.moveInPick) + ' pick with your application.' : '.')
+        : 'First, tell us who you are so we can match your ' + (st.moveInPick ? this.moveInShort(st.moveInPick) + ' ' : '') + 'move-in pick to your application.',
+      leadButton: st.moveInPick ? 'Apply for ' + this.moveInShort(st.moveInPick) + ' →' : 'Continue to my application →',
       applyHref: st.pendingUrl || 'https://cci2002.managebuilding.com/Resident/rental-application/new',
-      noRefInfoNeeded: !(!!st.referrer && st.refSent !== st.referrer),
+      noRefInfoNeeded: !needsLead,
       rf: st.rf, onRfName: this.bindRf('name'), onRfPhone: this.bindRf('phone'), onRfEmail: this.bindRf('email'),
       hasRfError: !!st.rfError, rfError: st.rfError, submitReferral: this.doReferral,
     };
