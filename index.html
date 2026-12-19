@@ -46,8 +46,8 @@
   /* keep map pins and map labels underneath the sticky top bar when scrolling */
   .m-mapbox{isolation:isolate}
   .leaflet-container{isolation:isolate}
-  .cci-loc-label{background:#123A66;color:#fff;border:none;border-radius:6px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:12px;padding:3px 8px;box-shadow:0 2px 6px rgba(0,0,0,0.25)}
-  .cci-loc-label:before{border-top-color:#123A66 !important}
+  .leaflet-tooltip.cci-loc-label{background:#123A66;color:#fff;border:none;border-radius:6px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:12px;padding:3px 8px;box-shadow:0 2px 6px rgba(0,0,0,0.25)}
+  .leaflet-tooltip.cci-loc-label:before{border-top-color:#123A66 !important}
 </style>
 <style>
   /* Phone and small-tablet layout. Desktop is unchanged: everything below only applies at 760px wide or less. */
@@ -1562,7 +1562,7 @@ class Component extends DCLogic {
   }
 
   // Location tab: a street map around one building, zoomed out enough to show the
-  // main streets and campus nearby. Same free Esri tiles as the other maps.
+  // main streets around it (zoom 14 is about a mile across on a phone). Same free Esri tiles as the other maps.
   buildLocMap() {
     const elId = 'cci-loc-map';
     const rec = this.maps[elId];
@@ -1576,7 +1576,7 @@ class Component extends DCLogic {
     const raw = this.coords[p.id]; if (!raw) return;
     const pts = Array.isArray(raw[0]) ? raw : [raw];
     const centre = [pts.reduce((a,q)=>a+q[0],0)/pts.length, pts.reduce((a,q)=>a+q[1],0)/pts.length];
-    const map = L.map(el, { scrollWheelZoom:false, zoomControl:true, attributionControl:true }).setView(centre, 15);
+    const map = L.map(el, { scrollWheelZoom:false, zoomControl:true, attributionControl:true }).setView(centre, 14);
     this.maps[elId] = { map, el, pid };
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19, detectRetina: false, attribution: 'Tiles &copy; Esri'
