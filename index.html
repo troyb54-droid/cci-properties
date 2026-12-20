@@ -374,7 +374,10 @@
         <div style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C99A2E;margin-bottom:10px">Follow along</div>
         <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px;line-height:1.05;letter-spacing:-1px;color:#123A66;margin:0">@cci on social</h2>
       </div>
-      <a href="https://www.tiktok.com/@ccirents" target="_blank" rel="noopener" style="background:#123A66;color:#fff;border-radius:999px;padding:13px 26px;font-size:15px;font-weight:700;text-decoration:none" style-hover="background:#0A2240">Follow @ccirents on TikTok</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="https://www.instagram.com/ccirents" target="_blank" rel="noopener" style="background:#123A66;color:#fff;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:700;text-decoration:none" style-hover="background:#0A2240">Instagram @ccirents</a>
+        <a href="https://www.tiktok.com/@ccirents" target="_blank" rel="noopener" style="background:#123A66;color:#fff;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:700;text-decoration:none" style-hover="background:#0A2240">TikTok @ccirents</a>
+      </div>
     </div>
     <div class="m-2col m-social" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
       <sc-for list="{{ socialPosts }}" as="s" hint-placeholder-count="4">
@@ -1199,7 +1202,7 @@
       <div>
         <div style="font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#E8B21E;margin-bottom:14px">Follow</div>
         <div style="display:flex;flex-direction:column;gap:10px">
-          <span style="font-size:14.5px;color:#C2D0DC">Instagram</span>
+          <a href="https://www.instagram.com/ccirents" target="_blank" rel="noopener" style="font-size:14.5px;color:#C2D0DC;text-decoration:none" style-hover="color:#fff">Instagram</a>
           <a href="https://www.tiktok.com/@ccirents" target="_blank" rel="noopener" style="font-size:14.5px;color:#C2D0DC;text-decoration:none" style-hover="color:#fff">TikTok</a>
           <span style="font-size:14.5px;color:#C2D0DC">Facebook</span>
           <span style="font-size:14.5px;color:#C2D0DC">YouTube</span>
@@ -1449,9 +1452,9 @@ class Component extends DCLogic {
   }
 
   socialPosts = [
-    { slotId:'cci-social-1', platform:'Instagram', tag:'📸', handle:'Reel', caption:'Move-in day at 38th & Baldwin 🎉', likes:'214' },
+    { slotId:'cci-social-1', platform:'Instagram', tag:'📸', handle:'@ccirents', caption:'Follow us on Instagram for Reels from our homes', likes:'', href:'https://www.instagram.com/ccirents', placeholder:'Watch on Instagram' },
     { slotId:'cci-social-2', platform:'TikTok', tag:'🎵', handle:'@ccirents', caption:'Follow us on TikTok for tours and move-in clips', likes:'', href:'https://www.tiktok.com/@ccirents', placeholder:'Watch on TikTok' },
-    { slotId:'cci-social-3', platform:'Instagram', tag:'📸', handle:'Reel', caption:'4-bed tour — wait for the kitchen 👀', likes:'389' },
+    { slotId:'cci-social-3', platform:'Instagram', tag:'📸', handle:'Reels', caption:'4-bed tours and move-in days on Instagram', likes:'', href:'https://www.instagram.com/ccirents', placeholder:'Watch on Instagram' },
     { slotId:'cci-social-4', platform:'YouTube', tag:'▶', handle:'Shorts', caption:'Why students pick the Orchard duplex', likes:'97' },
   ];
 
