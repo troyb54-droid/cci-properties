@@ -46,6 +46,8 @@
   /* keep map pins and map labels underneath the sticky top bar when scrolling */
   .m-mapbox{isolation:isolate}
   .leaflet-container{isolation:isolate}
+  .leaflet-tooltip.cci-loc-label{background:#123A66;color:#fff;border:none;border-radius:6px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:12px;padding:3px 8px;box-shadow:0 2px 6px rgba(0,0,0,0.25)}
+  .leaflet-tooltip.cci-loc-label:before{border-top-color:#123A66 !important}
 </style>
 <style>
   /* Phone and small-tablet layout. Desktop is unchanged: everything below only applies at 760px wide or less. */
@@ -99,6 +101,8 @@
     .m-gal2 image-slot{height:240px !important}
     .m-static{position:static !important}
     .m-bigmap{height:380px !important}
+    .m-locmap{height:340px !important}
+    .m-galgrid img{height:220px !important}
     /* filter bar on Properties */
     .m-wrapflex{flex-wrap:wrap !important}
     .m-hide{display:none !important}
@@ -370,13 +374,31 @@
         <div style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C99A2E;margin-bottom:10px">Follow along</div>
         <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px;line-height:1.05;letter-spacing:-1px;color:#123A66;margin:0">@cci on social</h2>
       </div>
-      <button style="background:#123A66;color:#fff;border:none;border-radius:999px;padding:13px 26px;font-size:15px;font-weight:700;cursor:pointer" style-hover="background:#0A2240">Follow us</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="https://www.instagram.com/ccirents" target="_blank" rel="noopener" style="background:#123A66;color:#fff;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:700;text-decoration:none" style-hover="background:#0A2240">Instagram @ccirents</a>
+        <a href="https://www.tiktok.com/@ccirents" target="_blank" rel="noopener" style="background:#123A66;color:#fff;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:700;text-decoration:none" style-hover="background:#0A2240">TikTok @ccirents</a>
+      </div>
     </div>
     <div class="m-2col m-social" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
       <sc-for list="{{ socialPosts }}" as="s" hint-placeholder-count="4">
-        <div style="background:#fff;border:1px solid #E7DECF;border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease" style-hover="transform:translateY(-4px);box-shadow:0 16px 36px rgba(27,58,83,0.12)">
-          <div style="position:relative">
-            <image-slot id="{{ s.slotId }}" style="width:100%;height:300px;display:block" shape="rect" placeholder="Clip coming soon"></image-slot>
+        <sc-if value="{{ s.hasLink }}" hint-placeholder-val="{{ false }}">
+        <a href="{{ s.href }}" target="_blank" rel="noopener" aria-label="{{ s.linkLabel }}" style="display:block;background:#fff;border:1px solid #E7DECF;border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease" style-hover="transform:translateY(-4px);box-shadow:0 16px 36px rgba(27,58,83,0.12)">
+          <div style="position:relative;pointer-events:none">
+            <image-slot id="{{ s.slotId }}" style="width:100%;height:300px;display:block" shape="rect" placeholder="{{ s.placeholder }}"></image-slot>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+              <div style="width:54px;height:54px;border-radius:50%;background:rgba(232,178,30,0.95);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.25)"><div style="width:0;height:0;border-left:16px solid #0A2240;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px"></div></div>
+            </div>
+            <div style="position:absolute;left:12px;top:12px;background:rgba(10,34,64,0.82);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;display:flex;align-items:center;gap:6px;pointer-events:none">{{ s.tag }} {{ s.handle }}</div>
+          </div>
+          <div style="padding:14px 16px 16px">
+            <p style="font-size:14px;line-height:1.45;color:#3A3A36;margin:0 0 8px">{{ s.caption }}</p>
+          </div>
+        </a>
+        </sc-if>
+        <sc-if value="{{ s.noLink }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff;border:1px solid #E7DECF;border-radius:18px;overflow:hidden;cursor:default">
+          <div style="position:relative;pointer-events:none">
+            <image-slot id="{{ s.slotId }}" style="width:100%;height:300px;display:block" shape="rect" placeholder="{{ s.placeholder }}"></image-slot>
             <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
               <div style="width:54px;height:54px;border-radius:50%;background:rgba(232,178,30,0.95);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.25)"><div style="width:0;height:0;border-left:16px solid #0A2240;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px"></div></div>
             </div>
@@ -386,6 +408,7 @@
             <p style="font-size:14px;line-height:1.45;color:#3A3A36;margin:0 0 8px">{{ s.caption }}</p>
           </div>
         </div>
+        </sc-if>
       </sc-for>
     </div>
   </div>
@@ -581,6 +604,9 @@
           <h4 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;color:#123A66;margin:0 0 8px">Our newest homes, coming 2027</h4>
           <p style="font-size:15.5px;line-height:1.65;color:#5C5C56;margin:0">{{ sel.type }} · {{ sel.spec }} each. Leasing details will go up here as the homes are finished. Join the waitlist to hear first.</p>
         </div>
+        <h4 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:#123A66;margin:28px 0 12px">Where it is</h4>
+        <div id="cci-loc-map" class="m-locmap" style="width:100%;height:380px;border-radius:18px;overflow:hidden;border:1px solid #E7DECF;background:#E8EEF0"></div>
+        <a href="{{ sel.mapUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;font-weight:800;color:#C99A2E;text-decoration:none" style-hover="color:#A6802C">Open in Google Maps for directions <span>↗</span></a>
       </sc-if>
       <sc-if value="{{ sel.notSoon }}" hint-placeholder-val="{{ true }}">
       <div class="m-tabs" style="display:flex;gap:6px;border-bottom:1.5px solid #E7DECF;margin-bottom:24px">
@@ -622,33 +648,30 @@
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
             <div style="width:74px;height:74px;border-radius:50%;background:rgba(232,178,30,0.96);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.3)"><div style="width:0;height:0;border-left:22px solid #0A2240;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px"></div></div>
           </div>
-        </sc-if>
         </div>
+        </sc-if>
         <p style="font-size:15px;color:#7A7A72;margin:16px 0 0;text-align:center">Video walkthrough — kitchen, bedrooms, in-unit laundry, and the walk to campus.</p>
       </sc-if>
 
       <sc-if value="{{ tabGallery }}" hint-placeholder-val="{{ false }}">
-        <div class="m-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-          <image-slot id="cci-gal-1" style="width:100%;height:200px;display:block" shape="rounded" radius="16" placeholder="Living room"></image-slot>
-          <image-slot id="cci-gal-2" style="width:100%;height:200px;display:block" shape="rounded" radius="16" placeholder="Kitchen"></image-slot>
-          <image-slot id="cci-gal-3" style="width:100%;height:200px;display:block" shape="rounded" radius="16" placeholder="Bedroom"></image-slot>
-          <image-slot id="cci-gal-4" style="width:100%;height:200px;display:block" shape="rounded" radius="16" placeholder="Bathroom"></image-slot>
+        <div class="m-galgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px">
+          <sc-for list="{{ sel.gallery }}" as="g" hint-placeholder-count="3">
+            <figure style="margin:0;cursor:zoom-in" onClick="{{ g.onOpen }}">
+              <img src="{{ g.src }}" alt="{{ g.alt }}" loading="lazy" decoding="async" style="display:block;width:100%;height:240px;object-fit:cover;border-radius:16px;background:#E8EEF0">
+              <figcaption style="font-size:13.5px;font-weight:600;color:#5C5C56;margin-top:8px">{{ g.caption }}</figcaption>
+            </figure>
+          </sc-for>
         </div>
+        <p style="font-size:14px;color:#9A9A92;margin:16px 0 0">Tap a photo to see it bigger.</p>
       </sc-if>
 
       <sc-if value="{{ tabLocation }}" hint-placeholder-val="{{ false }}">
-        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px">
-          <div style="position:relative;height:300px;border-radius:18px;overflow:hidden;background:#E8EEF0;border:1px solid #E7DECF">
-            <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 38px,rgba(27,58,83,0.06) 38px,rgba(27,58,83,0.06) 39px),repeating-linear-gradient(90deg,transparent,transparent 38px,rgba(27,58,83,0.06) 38px,rgba(27,58,83,0.06) 39px)"></div>
-            <div style="position:absolute;left:18%;top:30%;width:60%;height:8px;background:#CFD9DC;border-radius:4px;transform:rotate(-8deg)"></div>
-            <div style="position:absolute;left:40%;top:10%;width:8px;height:70%;background:#CFD9DC;border-radius:4px"></div>
-            <div style="position:absolute;left:48%;top:46%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center">
-              <div style="width:34px;height:34px;border-radius:50% 50% 50% 0;background:#E8B21E;transform:rotate(-45deg);box-shadow:0 4px 10px rgba(0,0,0,0.2)"></div>
-              <div style="background:#123A66;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;margin-top:6px;white-space:nowrap">This home</div>
-            </div>
-            <div style="position:absolute;left:22%;top:24%;display:flex;flex-direction:column;align-items:center"><div style="width:13px;height:13px;border-radius:50%;background:#123A66;border:2px solid #fff"></div><div style="font-size:10.5px;font-weight:700;color:#123A66;margin-top:3px">Campus</div></div>
-            <div style="position:absolute;left:72%;top:62%;display:flex;flex-direction:column;align-items:center"><div style="width:13px;height:13px;border-radius:50%;background:#123A66;border:2px solid #fff"></div><div style="font-size:10.5px;font-weight:700;color:#123A66;margin-top:3px">Grocery</div></div>
+        <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:20px">
+          <div>
+            <div id="cci-loc-map" class="m-locmap" style="width:100%;height:380px;border-radius:18px;overflow:hidden;border:1px solid #E7DECF;background:#E8EEF0"></div>
+            <a href="{{ sel.mapUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;font-weight:800;color:#C99A2E;text-decoration:none" style-hover="color:#A6802C">Open in Google Maps for directions <span>↗</span></a>
           </div>
+          <sc-if value="{{ sel.hasProximity }}" hint-placeholder-val="{{ true }}">
           <div style="background:#fff;border:1px solid #E7DECF;border-radius:18px;padding:20px">
             <div style="font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#A98B3E;margin-bottom:14px">Proximity</div>
             <sc-for list="{{ sel.proximity }}" as="pr" hint-placeholder-count="4">
@@ -659,6 +682,7 @@
               </div>
             </sc-for>
           </div>
+          </sc-if>
         </div>
       </sc-if>
       </sc-if>
@@ -696,6 +720,15 @@
     </div>
   </div>
 </div>
+
+  <!-- gallery lightbox -->
+  <sc-if value="{{ hasLightbox }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ onCloseLightbox }}" role="dialog" aria-label="Photo" style="position:fixed;inset:0;z-index:2000;background:rgba(10,34,64,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;cursor:zoom-out">
+      <img src="{{ lightboxSrc }}" alt="{{ lightboxAlt }}" style="max-width:100%;max-height:82vh;object-fit:contain;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.4)">
+      <div style="color:#fff;font-size:15px;font-weight:600;margin-top:12px;text-align:center">{{ lightboxAlt }}</div>
+      <div style="color:#B9C7D2;font-size:13px;margin-top:6px">Tap anywhere to close</div>
+    </div>
+  </sc-if>
 </sc-if>
 
 <!-- ================= APPLY ================= -->
@@ -1169,8 +1202,8 @@
       <div>
         <div style="font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#E8B21E;margin-bottom:14px">Follow</div>
         <div style="display:flex;flex-direction:column;gap:10px">
-          <span style="font-size:14.5px;color:#C2D0DC">Instagram</span>
-          <span style="font-size:14.5px;color:#C2D0DC">TikTok</span>
+          <a href="https://www.instagram.com/ccirents" target="_blank" rel="noopener" style="font-size:14.5px;color:#C2D0DC;text-decoration:none" style-hover="color:#fff">Instagram</a>
+          <a href="https://www.tiktok.com/@ccirents" target="_blank" rel="noopener" style="font-size:14.5px;color:#C2D0DC;text-decoration:none" style-hover="color:#fff">TikTok</a>
           <span style="font-size:14.5px;color:#C2D0DC">Facebook</span>
           <span style="font-size:14.5px;color:#C2D0DC">YouTube</span>
         </div>
@@ -1419,9 +1452,9 @@ class Component extends DCLogic {
   }
 
   socialPosts = [
-    { slotId:'cci-social-1', platform:'Instagram', tag:'📸', handle:'Reel', caption:'Move-in day at 38th & Baldwin 🎉', likes:'214' },
-    { slotId:'cci-social-2', platform:'TikTok', tag:'🎵', handle:'TikTok', caption:'POV: your walk to class is 8 minutes', likes:'1.2k' },
-    { slotId:'cci-social-3', platform:'Instagram', tag:'📸', handle:'Reel', caption:'4-bed tour — wait for the kitchen 👀', likes:'389' },
+    { slotId:'cci-social-1', platform:'Instagram', tag:'📸', handle:'@ccirents', caption:'Follow us on Instagram for Reels from our homes', likes:'', href:'https://www.instagram.com/ccirents', placeholder:'Watch on Instagram' },
+    { slotId:'cci-social-2', platform:'TikTok', tag:'🎵', handle:'@ccirents', caption:'Follow us on TikTok for tours and move-in clips', likes:'', href:'https://www.tiktok.com/@ccirents', placeholder:'Watch on TikTok' },
+    { slotId:'cci-social-3', platform:'Instagram', tag:'📸', handle:'Reels', caption:'4-bed tours and move-in days on Instagram', likes:'', href:'https://www.instagram.com/ccirents', placeholder:'Watch on Instagram' },
     { slotId:'cci-social-4', platform:'YouTube', tag:'▶', handle:'Shorts', caption:'Why students pick the Orchard duplex', likes:'97' },
   ];
 
@@ -1482,6 +1515,23 @@ class Component extends DCLogic {
     }
   }
 
+  // Gallery captions, by photo file. A photo without one gets the building name.
+  photoCaptions = {
+    'orchard-front.jpg':'Front of the duplex', 'orchard-kitchen-island.jpg':'Kitchen island',
+    'baldwin-row.jpg':'The row of duplexes on Baldwin', 'baldwin-porches.jpg':'Front porches', 'baldwin-driveway.jpg':'Driveway and off-street parking',
+    'st-paul-front.jpg':'Front of the duplex', 'st-paul-sign.jpg':'On St. Paul Avenue', 'st-paul-rear.jpg':'Back of the duplex',
+    'holdrege-front.jpg':'Front of the house', 'holdrege-bar.jpg':'Kitchen bar', 'holdrege-living-room.jpg':'Living room',
+    'seng-park-construction.jpg':'Construction on Francis Street', 'seng-park-street-sign.jpg':'48th & Francis', 'seng-park-sign.jpg':'Seng Park, across the street',
+  };
+  galleryFor(p) {
+    const list = [...(p.photos || []), ...(p.galleryExtra || [])];
+    return list.map(src => {
+      const caption = this.photoCaptions[src.split('/').pop()] || p.name;
+      const alt = p.name + ': ' + caption;
+      return { src, caption, alt, onOpen: () => this.setState({ lightbox: { src, alt } }) };
+    });
+  }
+
   // Approx Lincoln, NE coordinates per property (prototype placeholders)
   coords = {
     orchard:  [40.82511, -96.68834], // 2253 Orchard St
@@ -1527,6 +1577,38 @@ class Component extends DCLogic {
     // (elId, interactive scroll-zoom)
     this.buildMap('cci-hero-map', false);
     this.buildMap('cci-portfolio-map', true);
+    this.buildLocMap();
+  }
+
+  // Location tab: a street map around one building, zoomed out enough to show the
+  // main streets around it (zoom 14 is about a mile across on a phone). Same free Esri tiles as the other maps.
+  buildLocMap() {
+    const elId = 'cci-loc-map';
+    const rec = this.maps[elId];
+    const el = document.getElementById(elId);
+    const pid = (this.state || {}).propertyId;
+    if (!el) { if (rec) { rec.map.remove(); delete this.maps[elId]; } return; }
+    if (typeof L === 'undefined') { clearTimeout(this._mapWait); this._mapWait = setTimeout(() => this.ensureMap(), 160); return; }
+    if (rec && rec.el === el && rec.pid === pid) { rec.map.invalidateSize(); return; }
+    if (rec) { rec.map.remove(); delete this.maps[elId]; }
+    const p = this.properties.find(x => x.id === pid) || this.properties[0];
+    const raw = this.coords[p.id]; if (!raw) return;
+    const pts = Array.isArray(raw[0]) ? raw : [raw];
+    const centre = [pts.reduce((a,q)=>a+q[0],0)/pts.length, pts.reduce((a,q)=>a+q[1],0)/pts.length];
+    const map = L.map(el, { scrollWheelZoom:false, zoomControl:true, attributionControl:true }).setView(centre, 14);
+    this.maps[elId] = { map, el, pid };
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19, detectRetina: false, attribution: 'Tiles &copy; Esri'
+    }).addTo(map);
+    const fill = p.status === 'comingsoon' ? '#8A8A82' : '#E8B21E';
+    const icon = L.divIcon({
+      className: 'cci-pin',
+      html: '<div style="width:34px;height:34px;border-radius:50% 50% 50% 0;background:'+fill+';transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,0.35)"></div>',
+      iconSize: [34,34], iconAnchor: [17,34], tooltipAnchor: [0,-36],
+    });
+    L.marker(centre, { icon, keyboard:false }).addTo(map)
+      .bindTooltip(p.name, { permanent:true, direction:'top', className:'cci-loc-label' });
+    setTimeout(() => map.invalidateSize(), 80);
   }
 
   buildMap(elId, scrollZoom) {
@@ -1590,8 +1672,8 @@ class Component extends DCLogic {
     setTimeout(() => map.invalidateSize(), 80);
   }
 
-  go = (screen) => { this.setState({ screen, shareOpen:false, pendingUrl:'', moveInPick:'', pickSent:'' }); if (typeof window!=='undefined') window.scrollTo(0,0); };
-  open = (id) => { this.setState({ screen:'detail', propertyId:id, tab:'overview', shareOpen:false }); if (typeof window!=='undefined') window.scrollTo(0,0); };
+  go = (screen) => { this.setState({ screen, lightbox:null, shareOpen:false, pendingUrl:'', moveInPick:'', pickSent:'' }); if (typeof window!=='undefined') window.scrollTo(0,0); };
+  open = (id) => { this.setState({ screen:'detail', propertyId:id, tab:'overview', shareOpen:false, lightbox:null }); if (typeof window!=='undefined') window.scrollTo(0,0); };
   applyFor = (name, unit, address) => { const pick = (address && (this.state.moveIn || {})[address]) || ''; this.setState(s => ({ screen:'apply', shareOpen:false, pendingUrl:'', moveInPick: pick, af:{ ...s.af, property: name + (unit ? ' — ' + unit : ''), movein: pick ? this.moveInLong(pick) : s.af.movein } })); if (typeof window!=='undefined') window.scrollTo(0,0); };
   waitlistFor = (name, unit) => { this.setState(s => ({ screen:'contact', shareOpen:false, cf:{ ...s.cf, subject:'Waitlist — ' + name + (unit ? ' (' + unit + ')' : ''), message:"I'd like to join the waitlist for " + name + (unit ? ' (' + unit + ')' : '') + ". Please let me know the moment a unit opens up." } })); if (typeof window!=='undefined') window.scrollTo(0,0); };
 
@@ -1794,6 +1876,8 @@ class Component extends DCLogic {
         ...p,
         slotId: 'cci-card-' + p.id,
         photo1: (p.photos || [])[0] || '', photo2: (p.photos || [])[1] || '', photo3: (p.photos || [])[2] || '',
+        gallery: this.galleryFor(p),
+        hasProximity: (p.proximity || []).length > 0,
         num: this.properties.indexOf(p) + 1,
         unitCount,
         unitCountText: unitWord(unitCount),
@@ -1909,7 +1993,8 @@ class Component extends DCLogic {
           onNextReview: () => this.stepReview(1),
         };
       })(),
-      socialPosts: this.socialPosts,
+      // Only a post with a real profile link is tappable; the rest stay plain placeholders.
+      socialPosts: this.socialPosts.map(x => ({ ...x, hasLink: !!x.href, noLink: !x.href, placeholder: x.placeholder || 'Clip coming soon', linkLabel: 'CCI on ' + x.platform + ' (opens in a new tab)' })),
       hoodAreas: this.hood.areas.map(a => ({
         ...a,
         mapUrl: this.mapHref(a.mapQ),
@@ -1968,6 +2053,8 @@ class Component extends DCLogic {
       campusChips, availChips, tabs,
       hasPlanVideos: /duplex/i.test(selRaw.type||''), noPlanVideos: !/duplex/i.test(selRaw.type||''),
       tabOverview: st.tab==='overview', tabTour: st.tab==='tour', tabGallery: st.tab==='gallery', tabLocation: st.tab==='location',
+      hasLightbox: !!st.lightbox, lightboxSrc: (st.lightbox || {}).src || '', lightboxAlt: (st.lightbox || {}).alt || '',
+      onCloseLightbox: () => this.setState({ lightbox: null }),
       qrHomeSvg: this.qr('https://ccirents.com/refer'),
       qrShareSvg: this.qr('https://ccirents.com/' + sel.slug),
       qrSvg: this.qr('https://ccirents.com/r/' + (this.slugify(st.rfName) || 'your-name')),
