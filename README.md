@@ -42,6 +42,18 @@ Separate several reviews with commas. Delete them all (leave `[]`) to hide the s
   Submission notifications -> add an Email notification to ccimail2002@gmail.com for any form,
   then click Confirm in the confirmation email Netlify sends to that inbox.
 
+### Messages Netlify holds as spam
+
+Netlify's spam filter can hold a real message, and a held message never emails CCI mail.
+Two safeguards cover that:
+
+- Every form message goes first to `/api/lead` (netlify/functions/lead.mjs), which saves a full copy in
+  Netlify Blobs before passing it to Netlify Forms. Read the copies in Netlify -> ccirents ->
+  Data & Storage -> Blobs -> `leads` (preview tests go to `leads-preview`).
+- Once an hour, netlify/functions/held-check.mjs looks at Netlify's spam list and emails CCI mail a short
+  heads-up (form `held-alert`) for each newly held message. It needs a Netlify personal access token saved as
+  the environment variable `NETLIFY_API_TOKEN` on the ccirents project; without it, it does nothing.
+
 ## Updating units, rent and availability
 
 All property and unit data lives in the `properties` list inside `index.html` (search for `properties = [`).
