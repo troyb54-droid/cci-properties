@@ -1777,21 +1777,6 @@ class Component extends DCLogic {
     // If it is unavailable, post straight to Netlify Forms; if that fails too, open an email.
     post('/api/lead').catch(() => post('/')).catch(() => this.mailtoCCI(subject, lines));
   };
-  doApply = () => {
-    const a = this.state.af;
-    this.sendCCI('CCI Application — ' + (a.property || 'General inquiry'), [
-      'New application from the CCI website', '',
-      'Property: ' + (a.property || '—'),
-      'Name: ' + (a.name || '—'),
-      'School / program: ' + (a.school || '—'),
-      'Email: ' + (a.email || '—'),
-      'Phone: ' + (a.phone || '—'),
-      'Desired move-in: ' + (a.movein || '—'),
-      'How they heard about us: ' + (a.source || '—'), '',
-      'Message:', (a.message || '—'),
-    ], 'application', a);
-    this.setState({ applied:true, submittedMode:'apply' });
-  };
   // Referred visitors: email CCI their name, cell and email with the referrer, then open Buildium.
   // The referral tag doesn't carry into Buildium, so this email is how CCI matches the application.
   doReferral = () => {
@@ -2062,7 +2047,7 @@ class Component extends DCLogic {
       af: st.af,
       onAfProperty:this.bindAf('property'), onAfName:this.bindAf('name'), onAfSchool:this.bindAf('school'),
       onAfEmail:this.bindAf('email'), onAfPhone:this.bindAf('phone'), onAfMovein:this.bindAf('movein'), onAfSource:this.bindAf('source'),
-      submitApply:this.doApply, submitTour:this.doTour,
+      submitTour:this.doTour,
       applyMode: st.applyMode,
       modeApply: st.applyMode==='apply', modeTour: st.applyMode==='tour',
       setApplyMode:()=>this.setState({applyMode:'apply'}), setTourMode:()=>this.setState({applyMode:'tour'}),
@@ -2100,7 +2085,6 @@ class Component extends DCLogic {
 </script>
 
 <!-- Netlify form definitions: the visible forms are drawn by the page script and post these names/fields. -->
-<form name="application" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="property"><input name="name"><input name="school"><input name="email"><input name="phone"><input name="movein"><input name="source"><textarea name="message"></textarea></form>
 <form name="tour" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="referredby"><input name="subject"><input name="property"><input name="name"><input name="email"><input name="phone"><input name="date"><input name="time"><textarea name="message"></textarea></form>
 <form name="referral" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="referrer"><input name="name"><input name="phone"><input name="email"><input name="unit"><input name="movein"></form>
 <form name="held-alert" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="name"><textarea name="message"></textarea></form>

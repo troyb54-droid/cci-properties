@@ -8,7 +8,7 @@
 // Nothing here is readable from a public address.
 import { getStore } from '@netlify/blobs';
 
-const FORMS = new Set(['contact', 'tour', 'referral', 'application']);
+const FORMS = new Set(['contact', 'tour', 'referral']);
 const MAX_FIELD = 5000;
 
 export const storeName = (context) => {
